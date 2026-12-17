@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useRef, useCallback } from "react";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 
 export default function PortalInformativo() {
@@ -7,6 +7,7 @@ export default function PortalInformativo() {
   const [noticias, setNoticias] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [noticiaSeleccionada, setNoticiaSeleccionada] = useState(null);
+  const [pausado, setPausado] = useState(false);
 
   const carruselRef = useRef(null);
 
@@ -37,24 +38,56 @@ export default function PortalInformativo() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [noticiaSeleccionada]);
 
-  const scrollCarrusel = (direccion) => {
-    if (carruselRef.current) {
-      const anchoTarjeta = 336;
-      carruselRef.current.scrollBy({
-        left: direccion === "left" ? -anchoTarjeta : anchoTarjeta,
-        behavior: "smooth",
-      });
+  // Avanza o retrocede; si está al final al avanzar, regresa al inicio (y viceversa)
+  const scrollCarrusel = useCallback((direccion) => {
+    const el = carruselRef.current;
+    if (!el) return;
+
+    const anchoTarjeta = 340;
+    const maxScroll = el.scrollWidth - el.clientWidth;
+
+    if (maxScroll <= 0) return;
+
+    if (direccion === "right") {
+      if (el.scrollLeft >= maxScroll - 12) {
+        el.scrollTo({ left: 0, behavior: "smooth" });
+      } else {
+        const destino = Math.min(el.scrollLeft + anchoTarjeta, maxScroll);
+        el.scrollTo({ left: destino, behavior: "smooth" });
+      }
+    } else {
+      if (el.scrollLeft <= 8) {
+        el.scrollTo({ left: maxScroll, behavior: "smooth" });
+      } else {
+        const destino = Math.max(el.scrollLeft - anchoTarjeta, 0);
+        el.scrollTo({ left: destino, behavior: "smooth" });
+      }
     }
-  };
+  }, []);
+
+  // Giro automático mientras no esté pausado ni el modal abierto
+  useEffect(() => {
+    if (cargando || noticias.length <= 1 || pausado || noticiaSeleccionada) {
+      return;
+    }
+
+    const timer = setInterval(() => {
+      scrollCarrusel("right");
+    }, 4200);
+
+    return () => clearInterval(timer);
+  }, [cargando, noticias.length, pausado, noticiaSeleccionada, scrollCarrusel]);
 
   const formatearFechaCorta = (fecha) => {
     if (!fecha) return "";
     const d = new Date(fecha);
-    return isNaN(d.getTime()) ? fecha : d.toLocaleDateString("es-VE", {
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-    });
+    return isNaN(d.getTime())
+      ? fecha
+      : d.toLocaleDateString("es-VE", {
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        });
   };
 
   const formatearFechaCompleta = (fecha) => {
@@ -133,6 +166,10 @@ export default function PortalInformativo() {
           </div>
 
           <div
+            onMouseEnter={() => setPausado(true)}
+            onMouseLeave={() => setPausado(false)}
+            onTouchStart={() => setPausado(true)}
+            onTouchEnd={() => setPausado(false)}
             style={{
               position: "relative",
               display: "flex",
@@ -602,7 +639,6 @@ export default function PortalInformativo() {
           color: #0d4a2f;
         }
 
-        /* Skeleton de carga */
         .skeleton-card {
           min-width: 290px;
           max-width: 320px;

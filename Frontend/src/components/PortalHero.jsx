@@ -70,6 +70,17 @@ export default function PortalHero() {
               backgroundColor: "#86efac",
             }}
           />
+          <span
+            style={{
+              color: "#dcfce7",
+              fontSize: "11.5px",
+              fontWeight: 600,
+              letterSpacing: "1.4px",
+              textTransform: "uppercase",
+            }}
+          >
+            MPPAT · Estado Barinas
+          </span>
         </div>
 
         <h1
