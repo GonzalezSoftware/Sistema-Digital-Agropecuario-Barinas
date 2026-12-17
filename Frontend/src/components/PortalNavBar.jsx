@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import logoAgrova from "../assets/logo_agrova.png";
 import logo from "../assets/gobierno.jpg";
 import escudo from "../assets/logo2.jpg";
 
@@ -22,6 +23,7 @@ export default function PortalNavBar() {
         {/* Izquierda: Logos y Texto Institucional */}
         <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+            <img src={logoAgrova} alt="Logo Agrova" style={{ height: 38 }} />
             <img src={logo} alt="Gobierno Bolivariano de Venezuela" style={{ height: 38 }} />
             <img src={escudo} alt="Logo MPPAT" style={{ height: 30 }} />
           </div>
