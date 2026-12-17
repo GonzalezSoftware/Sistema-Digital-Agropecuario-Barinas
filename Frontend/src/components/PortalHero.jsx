@@ -1,7 +1,7 @@
 import React from "react";
 
 const HERO_IMAGE_URL =
-  "https://images.unsplash.com/photo-1563514227147-6d2ff665a6a0?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D";
+  "https://images.unsplash.com/photo-1594771804886-a933bb2d609b?q=80&w=1182&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D";
 
 export default function PortalHero() {
   return (
@@ -13,23 +13,11 @@ export default function PortalHero() {
         overflow: "hidden",
         display: "flex",
         alignItems: "center",
-        background: "linear-gradient(115deg, #082e1e 0%, #136442 52%, #19734c 100%)",
+        backgroundColor: "#136442",
         fontFamily: "'Poppins', sans-serif",
       }}
     >
-      {/* Capa decorativa sutil de luz */}
-      <div
-        style={{
-          position: "absolute",
-          inset: 0,
-          background:
-            "radial-gradient(circle at 18% 25%, rgba(134, 239, 172, 0.14), transparent 48%)",
-          pointerEvents: "none",
-          zIndex: 1,
-        }}
-      />
-
-      {/* Imagen de fondo con recorte diagonal y degradado de integración */}
+      {/* Imagen de fondo con recorte diagonal y degradado solo en la foto */}
       <div className="hero-media-wrapper" style={{ zIndex: 1 }}>
         <img
           src={HERO_IMAGE_URL}
@@ -142,17 +130,16 @@ export default function PortalHero() {
           width: 100%;
           height: 100%;
           object-fit: cover;
-          opacity: 0.62;
           display: block;
         }
         .hero-img-overlay {
           position: absolute;
           inset: 0;
           background: linear-gradient(
-            90deg,
-            rgba(19, 100, 66, 0.85) 0%,
-            rgba(19, 100, 66, 0.25) 45%,
-            rgba(8, 46, 30, 0.35) 100%
+            125deg,
+            rgba(8, 46, 30, 0.72) 0%,
+            rgba(19, 100, 66, 0.45) 55%,
+            rgba(25, 115, 76, 0.25) 100%
           );
           pointer-events: none;
         }
@@ -204,13 +191,10 @@ export default function PortalHero() {
             width: 100%;
             clip-path: none;
           }
-          .hero-bg-img {
-            opacity: 0.26;
-          }
           .hero-img-overlay {
             background: linear-gradient(
               180deg,
-              rgba(8, 46, 30, 0.72) 0%,
+              rgba(8, 46, 30, 0.78) 0%,
               rgba(19, 100, 66, 0.88) 100%
             );
           }
