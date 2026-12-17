@@ -194,13 +194,13 @@ export default function PortalNavBar() {
             gap: 8px !important;
           }
           .navbar-logos-group {
-            gap: 7px !important;
+            gap: 8px !important;
           }
           .navbar-logo {
-            height: 28px !important;
+            height: 33px !important;
           }
           .navbar-logo-escudo {
-            height: 23px !important;
+            height: 27px !important;
           }
           .nav-desktop {
             display: none !important;
