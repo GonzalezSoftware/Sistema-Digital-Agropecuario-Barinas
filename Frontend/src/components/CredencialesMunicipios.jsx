@@ -14,7 +14,7 @@ export const CredencialesMunicipios = ({
     LockClosedIcon
 }) => {
     // URL del servidor backend en AWS con HTTPS
-    const API_URL = "https://3.145.179.35.nip.io/api/";
+    const API_URL = "https://18.226.187.183.nip.io/api/";
 
     // Estados locales para el modal y el formulario de credenciales
     const [municipioSeleccionado, setMunicipioSeleccionado] = useState(null);

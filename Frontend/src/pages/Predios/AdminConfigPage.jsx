@@ -8,7 +8,7 @@ export default function AdminConfigPage() {
   const navigate = useNavigate();
 
   // Forzamos explícitamente la URL completa de AWS para evitar cualquier fallo de variables de entorno
-  const API_URL = "https://3.145.179.35.nip.io/api/";
+  const API_URL = "https://18.226.187.183.nip.io/api/";
 
   const [adminRegistrado, setAdminRegistrado] = React.useState(null);
   const [nombre, setNombre] = React.useState("");
@@ -132,7 +132,7 @@ export default function AdminConfigPage() {
 
     setCargando(true);
     // Si ya existe admin, usamos la ruta de login con 2FA. Si no, la ruta de configuración inicial.
-    const urlPost = esLogin ? `${API_URL}login-admin-general/` : `${API_URL}admin-config/`;
+    const urlPost = esLogin ? `${API_URL}login-admin/` : `${API_URL}admin-config/`;
 
     Swal.fire({
       title: "Procesando...",

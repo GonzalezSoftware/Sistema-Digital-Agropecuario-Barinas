@@ -94,7 +94,7 @@ export default function Productores() {
         setBuscando(true);
 
         try {
-            const url = "https://3.145.179.35.nip.io/api/productores/buscar/" + cedulaCompleta + "/";
+            const url = "https://18.226.187.183.nip.io/api/productores/buscar/" + cedulaCompleta + "/";
             const response = await axios.get(url);
             setResultado(response.data);
         } catch (error) {
@@ -153,7 +153,7 @@ export default function Productores() {
 
         let codigoServidor = "";
         try {
-            const envio = await axios.post("https://3.145.179.35.nip.io/api/enviar-codigo-correo/", { correo: correoProductor });
+            const envio = await axios.post("https://18.226.187.183.nip.io/api/enviar-codigo-correo/", { correo: correoProductor });
             codigoServidor = envio.data.codigo.toString();
         } catch (error) {
             Swal.fire({
@@ -188,7 +188,7 @@ export default function Productores() {
         try {
             const cedulaRif = resultado?.cedula_rif;
 
-            const { data } = await axios.get(`https://3.145.179.35.nip.io/api/predios/`, {
+            const { data } = await axios.get(`https://18.226.187.183.nip.io/api/predios/`, {
                 params: { cedula: cedulaRif }
             });
 

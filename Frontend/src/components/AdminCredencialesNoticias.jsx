@@ -46,7 +46,7 @@ export function AdminCredencialesNoticias({
     const [valNumber, setValNumber] = useState(false);
     const [valSymbol, setValSymbol] = useState(false);
 
-    const API_URL = "https://3.145.179.35.nip.io/api/";
+    const API_URL = "https://18.226.187.183.nip.io/api/";
 
     // 1. CARGAR DATOS DESDE LA BASE DE DATOS AL MONTAR EL COMPONENTE
     useEffect(() => {

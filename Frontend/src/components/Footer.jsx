@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 
 export default function Footer({ logo, escudo, NAV_ITEMS = [] }) {
-  const API_URL = "https://3.145.179.35.nip.io/api/";
+  const API_URL = "https://18.226.187.183.nip.io/api/";
 
   const [contacto, setContacto] = useState({
     correo: "",

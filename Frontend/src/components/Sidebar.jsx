@@ -11,7 +11,7 @@ import Swal from 'sweetalert2';
 import axios from 'axios';
 
 // URL base de tu backend desplegado en AWS (puedes cambiarla por tu dominio o IP elástica)
-const API_URL = "https://3.145.179.35.nip.io/api/";
+const API_URL = "https://18.226.187.183.nip.io/api/";
 
 export const AdminSidebar = ({
     adminData,

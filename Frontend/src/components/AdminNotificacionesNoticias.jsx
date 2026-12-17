@@ -7,7 +7,7 @@ import Swal from "sweetalert2";
 
 export default function NotificacionesNoticias({ onActualizarConteo }) {
     // URL del servidor backend en AWS con HTTPS
-    const API_URL = "https://3.145.179.35.nip.io/api/";
+    const API_URL = "https://18.226.187.183.nip.io/api/";
 
     const [pendientes, setPendientes] = useState([]);
     const [cargando, setCargando] = useState(true);

@@ -6,7 +6,7 @@ import Swal from "sweetalert2";
 
 export default function AdminContacto() {
     // Forzamos explícitamente la URL completa de AWS con HTTPS para evitar problemas de red y Mixed Content
-    const API_URL = "https://3.145.179.35.nip.io/api/";
+    const API_URL = "https://18.226.187.183.nip.io/api/";
 
     const [form, setForm] = useState({
         correo: "",

@@ -44,7 +44,7 @@ import {
 } from "../../components/ui/AdminUI";
 
 export default function EmpleadoDashboard() {
-    const API_URL = "https://3.145.179.35.nip.io/api/";
+    const API_URL = "https://18.226.187.183.nip.io/api/";
 
     const navigate = useNavigate();
     const [vistaActiva, setVistaActiva] = useState("inicio");

@@ -119,7 +119,7 @@ export default function FormCaracterizacion({
     modo = "caracterizacion",
 }) {
 
-    const API_URL = "https://3.145.179.35.nip.io/api/";
+    const API_URL = "https://18.226.187.183.nip.io/api/";
     const [codigoGenerado, setCodigoGenerado] = useState("");
     const [erroresFilas, setErroresFilas] = useState({});
 

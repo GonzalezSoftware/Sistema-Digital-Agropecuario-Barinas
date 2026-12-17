@@ -3,7 +3,7 @@ import { TrashIcon } from "@heroicons/react/24/outline";
 import Swal from "sweetalert2";
 
 export default function NoticiasEditarEliminar() {
-    const API_URL = "https://3.145.179.35.nip.io/api/";
+    const API_URL = "https://18.226.187.183.nip.io/api/";
 
     const [noticias, setNoticias] = useState([]);
     const [cargando, setCargando] = useState(true);
