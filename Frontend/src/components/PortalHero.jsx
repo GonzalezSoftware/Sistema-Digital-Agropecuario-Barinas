@@ -1,5 +1,7 @@
 import React from "react";
-import bannerImg from "../assets/banner2.jpg";
+
+const HERO_IMAGE_URL =
+  "https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1600&q=85";
 
 export default function PortalHero() {
   return (
@@ -30,8 +32,8 @@ export default function PortalHero() {
       {/* Imagen de fondo con recorte diagonal y degradado de integración */}
       <div className="hero-media-wrapper" style={{ zIndex: 1 }}>
         <img
-          src={bannerImg}
-          alt="Producción agropecuaria en el Estado Barinas"
+          src={HERO_IMAGE_URL}
+          alt="Paisaje agropecuario y campos abiertos"
           className="hero-bg-img"
         />
         <div className="hero-img-overlay" />
