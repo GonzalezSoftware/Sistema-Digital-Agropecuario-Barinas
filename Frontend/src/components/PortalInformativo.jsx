@@ -2,14 +2,12 @@ import React, { useState, useEffect, useRef } from "react";
 import { XMarkIcon } from "@heroicons/react/24/outline";
 
 export default function PortalInformativo() {
-  // URL del servidor backend en AWS con HTTPS
   const API_URL = "https://18.226.187.183.nip.io/api/";
 
   const [noticias, setNoticias] = useState([]);
   const [cargando, setCargando] = useState(true);
   const [noticiaSeleccionada, setNoticiaSeleccionada] = useState(null);
-  
-  // Referencia para el contenedor deslizante del carrusel
+
   const carruselRef = useRef(null);
 
   useEffect(() => {
@@ -27,72 +25,145 @@ export default function PortalInformativo() {
       });
   }, []);
 
-  // Función para desplazar el carrusel de manera suave por tarjeta
+  // Permitir cerrar el modal con la tecla Escape
+  useEffect(() => {
+    if (!noticiaSeleccionada) return;
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setNoticiaSeleccionada(null);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [noticiaSeleccionada]);
+
   const scrollCarrusel = (direccion) => {
     if (carruselRef.current) {
-      const anchoTarjeta = 320; 
+      const anchoTarjeta = 336;
       carruselRef.current.scrollBy({
         left: direccion === "left" ? -anchoTarjeta : anchoTarjeta,
-        behavior: "smooth"
+        behavior: "smooth",
       });
     }
   };
 
-  const navButtonStyle = (side) => ({
-    position: "absolute",
-    [side === "left" ? "left" : "right"]: "-10px",
-    zIndex: 10,
-    background: "#589e38",
-    color: "#fff",
-    border: "none",
-    width: "42px",
-    height: "42px",
-    borderRadius: "50%",
-    fontSize: "18px",
-    cursor: "pointer",
-    boxShadow: "0 4px 10px rgba(0,0,0,0.2)",
-    display: "flex",
-    alignItems: "center",
-    justifyContent: "center",
-    transition: "background 0.2s ease, transform 0.2s ease",
-  });
+  const formatearFechaCorta = (fecha) => {
+    if (!fecha) return "";
+    const d = new Date(fecha);
+    return isNaN(d.getTime()) ? fecha : d.toLocaleDateString("es-VE", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric",
+    });
+  };
+
+  const formatearFechaCompleta = (fecha) => {
+    if (!fecha) return "";
+    const d = new Date(fecha);
+    return isNaN(d.getTime()) ? fecha : d.toLocaleString("es-VE");
+  };
 
   return (
     <>
-      <div id="portal-informativo" style={{ padding: "60px 16px", background: "#f8faf9", boxSizing: "border-box", width: "100%", overflowX: "hidden" }}>
-        <div style={{ maxWidth: "1100px", margin: "0 auto", position: "relative", width: "100%", boxSizing: "border-box" }}>
-
-          <div style={{ textAlign: "center", marginBottom: "35px" }}>
-            <h2 style={{ color: "#1b4332", fontSize: "clamp(22px, 4vw, 32px)", margin: 0, fontWeight: 700 }}>
+      <section
+        id="portal-informativo"
+        style={{
+          padding: "68px 16px",
+          background: "linear-gradient(180deg, #f8faf9 0%, #f1f6f3 100%)",
+          boxSizing: "border-box",
+          width: "100%",
+          overflowX: "hidden",
+          fontFamily: "'Poppins', sans-serif",
+        }}
+      >
+        <div
+          style={{
+            maxWidth: "1120px",
+            margin: "0 auto",
+            position: "relative",
+            width: "100%",
+            boxSizing: "border-box",
+          }}
+        >
+          {/* Encabezado de sección */}
+          <div style={{ textAlign: "center", marginBottom: "38px" }}>
+            <span
+              style={{
+                display: "inline-block",
+                fontSize: "11px",
+                fontWeight: 700,
+                letterSpacing: "1.5px",
+                textTransform: "uppercase",
+                color: "#136442",
+                backgroundColor: "#dcfce7",
+                padding: "5px 12px",
+                borderRadius: "999px",
+                marginBottom: "10px",
+              }}
+            >
+              Actualidad y Gestión
+            </span>
+            <h2
+              style={{
+                color: "#1b4332",
+                fontSize: "clamp(24px, 4vw, 34px)",
+                margin: "0 auto",
+                fontWeight: 700,
+                letterSpacing: "-0.02em",
+                lineHeight: 1.2,
+              }}
+            >
               Noticias del Sector Agropecuario
             </h2>
+            {!cargando && noticias.length > 0 && (
+              <p
+                style={{
+                  color: "#64748b",
+                  fontSize: "13.5px",
+                  margin: "8px 0 0",
+                }}
+              >
+                {noticias.length}{" "}
+                {noticias.length === 1
+                  ? "publicación disponible"
+                  : "publicaciones disponibles"}{" "}
+                · Haz clic en una tarjeta para leer la nota completa
+              </p>
+            )}
           </div>
 
-          <div style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "center", width: "100%" }}>
-
-            {/* BOTÓN IZQUIERDA (Oculto en móviles vía CSS) */}
+          <div
+            style={{
+              position: "relative",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              width: "100%",
+            }}
+          >
+            {/* BOTÓN IZQUIERDA */}
             {!cargando && noticias.length > 0 && (
-              <button 
-                className="carrusel-btn" 
+              <button
+                type="button"
+                className="carrusel-btn carrusel-btn-left"
                 onClick={() => scrollCarrusel("left")}
-                style={navButtonStyle("left")}
-                aria-label="Anterior"
-              > 
-                &lt; 
+                aria-label="Noticias anteriores"
+              >
+                &#8249;
               </button>
             )}
 
-            {/* CONTENEDOR DE NOTICIAS (CARRUSEL RESPONSIVE) */}
-            <div 
+            {/* CONTENEDOR DE NOTICIAS */}
+            <div
               ref={carruselRef}
               className="carrusel-noticias-container"
               style={{
                 display: "flex",
                 gap: "20px",
                 overflowX: "auto",
-                padding: "15px 5px",
+                padding: "16px 8px 22px",
                 width: "100%",
-                maxWidth: "1010px",
+                maxWidth: "1024px",
                 margin: "0 auto",
                 scrollbarWidth: "none",
                 msOverflowStyle: "none",
@@ -101,127 +172,256 @@ export default function PortalInformativo() {
               }}
             >
               {cargando ? (
-                <p style={{ textAlign: "center", color: "#64748b", width: "100%", padding: "20px 0" }}>Cargando noticias recientes...</p>
+                [1, 2, 3].map((n) => (
+                  <div key={n} className="skeleton-card">
+                    <div className="skeleton-img" />
+                    <div className="skeleton-body">
+                      <div className="skeleton-line short" />
+                      <div className="skeleton-line title" />
+                      <div className="skeleton-line" />
+                      <div className="skeleton-line medium" />
+                    </div>
+                  </div>
+                ))
               ) : noticias.length === 0 ? (
-                <p style={{ textAlign: "center", color: "#64748b", width: "100%", padding: "20px 0" }}>No hay noticias disponibles en este momento.</p>
+                <div
+                  style={{
+                    width: "100%",
+                    background: "#fff",
+                    border: "1px dashed #cbd5e1",
+                    borderRadius: "16px",
+                    padding: "40px 24px",
+                    textAlign: "center",
+                    color: "#64748b",
+                    fontSize: "14px",
+                  }}
+                >
+                  No hay noticias disponibles en este momento.
+                </div>
               ) : (
                 noticias.map((item) => (
-                  <div 
-                    key={item.id} 
-                    className="tarjeta-noticia" 
+                  <article
+                    key={item.id}
+                    className="tarjeta-noticia"
                     onClick={() => setNoticiaSeleccionada(item)}
                     style={{
-                      minWidth: "280px",
+                      minWidth: "290px",
                       maxWidth: "320px",
                       width: "100%",
-                      background: "#fff",
+                      background: "#ffffff",
                       borderRadius: "16px",
                       border: "1px solid #e2e8f0",
-                      boxShadow: "0 10px 20px rgba(0,0,0,0.05)",
+                      boxShadow: "0 8px 22px rgba(15, 23, 42, 0.05)",
                       display: "flex",
                       flexDirection: "column",
                       overflow: "hidden",
                       cursor: "pointer",
                       flexShrink: 0,
-                      boxSizing: "border-box"
+                      boxSizing: "border-box",
                     }}
                   >
-                    {/* Contenedor de la Imagen */}
-                    {item.imagen ? (
-                      <div style={{ height: "170px", width: "100%", background: "#0f172a", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
-                        <img 
-                          src={item.imagen} 
-                          alt={item.titulo} 
-                          style={{ width: "100%", height: "100%", objectFit: "cover" }} 
+                    {/* Imagen con insignia de fecha */}
+                    <div
+                      style={{
+                        position: "relative",
+                        height: "176px",
+                        width: "100%",
+                        background: "#0f172a",
+                        overflow: "hidden",
+                      }}
+                    >
+                      {item.imagen ? (
+                        <img
+                          src={item.imagen}
+                          alt={item.titulo}
+                          className="tarjeta-noticia-img"
+                          style={{
+                            width: "100%",
+                            height: "100%",
+                            objectFit: "cover",
+                            display: "block",
+                          }}
                         />
-                      </div>
-                    ) : (
-                      <div style={{ height: "170px", background: "#cbd5e1", display: "flex", alignItems: "center", justifyContent: "center", color: "#64748b", fontSize: "12px" }}>
-                        Sin imagen
-                      </div>
-                    )}
+                      ) : (
+                        <div
+                          style={{
+                            height: "100%",
+                            width: "100%",
+                            background:
+                              "linear-gradient(135deg, #136442 0%, #1e7e54 100%)",
+                            display: "flex",
+                            alignItems: "center",
+                            justifyContent: "center",
+                            color: "rgba(255,255,255,0.8)",
+                            fontSize: "12px",
+                            fontWeight: 500,
+                          }}
+                        >
+                          Sin imagen disponible
+                        </div>
+                      )}
 
-                    {/* Contenido de la Tarjeta */}
-                    <div style={{ padding: "16px", display: "flex", flexDirection: "column", gap: "8px", flex: 1, justifyContent: "space-between" }}>
+                      <span
+                        style={{
+                          position: "absolute",
+                          top: "10px",
+                          left: "10px",
+                          background: "rgba(15, 23, 42, 0.78)",
+                          backdropFilter: "blur(4px)",
+                          color: "#ecfdf5",
+                          fontSize: "11px",
+                          fontWeight: 600,
+                          padding: "4px 10px",
+                          borderRadius: "999px",
+                        }}
+                      >
+                        {formatearFechaCorta(item.fecha)}
+                      </span>
+                    </div>
+
+                    {/* Contenido de la tarjeta */}
+                    <div
+                      style={{
+                        padding: "18px",
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: "10px",
+                        flex: 1,
+                        justifyContent: "space-between",
+                      }}
+                    >
                       <div>
-                        <span style={{ fontSize: "11px", color: "#589e38", fontWeight: "600", textTransform: "uppercase", display: "block", marginBottom: "4px" }}>
-                          {new Date(item.fecha).toLocaleDateString()}
-                        </span>
-                        <h3 style={{ fontSize: "15px", color: "#1e293b", margin: 0, fontWeight: "600", lineHeight: "1.4" }}>
+                        <h3
+                          style={{
+                            fontSize: "15.5px",
+                            color: "#0f172a",
+                            margin: 0,
+                            fontWeight: 700,
+                            lineHeight: 1.38,
+                            display: "-webkit-box",
+                            WebkitLineClamp: 2,
+                            WebkitBoxOrient: "vertical",
+                            overflow: "hidden",
+                          }}
+                        >
                           {item.titulo}
                         </h3>
-                        <p style={{ fontSize: "13px", color: "#64748b", margin: "8px 0 0 0", lineHeight: "1.5", display: "-webkit-box", WebkitLineClamp: 3, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
+                        <p
+                          style={{
+                            fontSize: "13px",
+                            color: "#64748b",
+                            margin: "8px 0 0",
+                            lineHeight: 1.55,
+                            display: "-webkit-box",
+                            WebkitLineClamp: 3,
+                            WebkitBoxOrient: "vertical",
+                            overflow: "hidden",
+                          }}
+                        >
                           {item.descripcion}
                         </p>
                       </div>
 
-                      {/* Autor y Leer completo */}
-                      <div style={{ display: "flex", flexDirection: "column", gap: "4px", marginTop: "12px" }}>
-                        <span style={{ fontSize: "11.5px", color: "#136442", fontWeight: "600" }}>
-                          Autor: {item.autor || "Redacción"}
+                      <div
+                        style={{
+                          borderTop: "1px solid #f1f5f9",
+                          paddingTop: "12px",
+                          marginTop: "6px",
+                          display: "flex",
+                          alignItems: "center",
+                          justifyContent: "space-between",
+                          gap: "8px",
+                        }}
+                      >
+                        <span
+                          style={{
+                            fontSize: "11.5px",
+                            color: "#136442",
+                            fontWeight: 600,
+                            overflow: "hidden",
+                            textOverflow: "ellipsis",
+                            whiteSpace: "nowrap",
+                          }}
+                        >
+                          {item.autor || "Redacción"}
                         </span>
-                        <span style={{ fontSize: "12px", color: "#2563eb", fontWeight: "600" }}>
-                          Leer completo →
+                        <span
+                          className="leer-mas-link"
+                          style={{
+                            fontSize: "12px",
+                            color: "#136442",
+                            fontWeight: 700,
+                            whiteSpace: "nowrap",
+                            flexShrink: 0,
+                          }}
+                        >
+                          Leer más →
                         </span>
                       </div>
                     </div>
-                  </div>
+                  </article>
                 ))
               )}
             </div>
 
-            {/* BOTÓN DERECHA (Oculto en móviles vía CSS) */}
+            {/* BOTÓN DERECHA */}
             {!cargando && noticias.length > 0 && (
-              <button 
-                className="carrusel-btn" 
+              <button
+                type="button"
+                className="carrusel-btn carrusel-btn-right"
                 onClick={() => scrollCarrusel("right")}
-                style={navButtonStyle("right")}
-                aria-label="Siguiente"
-              > 
-                &gt; 
+                aria-label="Noticias siguientes"
+              >
+                &#8250;
               </button>
             )}
           </div>
         </div>
-      </div>
+      </section>
 
       {/* --- MODAL PARA VER NOTICIA COMPLETA --- */}
       {noticiaSeleccionada && (
-        <div style={{
-          position: "fixed",
-          top: 0,
-          left: 0,
-          width: "100vw",
-          height: "100vh",
-          backgroundColor: "rgba(0, 0, 0, 0.6)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "center",
-          zIndex: 1100,
-          padding: "16px",
-          boxSizing: "border-box"
-        }}>
-          <div style={{
-            background: "#ffffff",
-            width: "100%",
-            maxWidth: "680px",
-            maxHeight: "85vh",
-            borderRadius: "16px",
-            boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.25)",
+        <div
+          onClick={() => setNoticiaSeleccionada(null)}
+          style={{
+            position: "fixed",
+            inset: 0,
+            backgroundColor: "rgba(15, 23, 42, 0.65)",
+            backdropFilter: "blur(3px)",
             display: "flex",
-            flexDirection: "column",
-            overflow: "hidden",
-            position: "relative",
-            boxSizing: "border-box"
-          }}>
-            {/* Botón Cerrar Modal */}
+            alignItems: "center",
+            justifyContent: "center",
+            zIndex: 1100,
+            padding: "16px",
+            boxSizing: "border-box",
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              background: "#ffffff",
+              width: "100%",
+              maxWidth: "680px",
+              maxHeight: "86vh",
+              borderRadius: "18px",
+              boxShadow: "0 25px 50px -12px rgba(0, 0, 0, 0.3)",
+              display: "flex",
+              flexDirection: "column",
+              overflow: "hidden",
+              position: "relative",
+              boxSizing: "border-box",
+              fontFamily: "'Poppins', sans-serif",
+            }}
+          >
             <button
+              type="button"
               onClick={() => setNoticiaSeleccionada(null)}
+              aria-label="Cerrar noticia"
               style={{
                 position: "absolute",
-                top: "12px",
-                right: "12px",
-                background: "rgba(0, 0, 0, 0.6)",
+                top: "14px",
+                right: "14px",
+                background: "rgba(15, 23, 42, 0.72)",
                 color: "#fff",
                 border: "none",
                 borderRadius: "50%",
@@ -231,82 +431,229 @@ export default function PortalInformativo() {
                 alignItems: "center",
                 justifyContent: "center",
                 cursor: "pointer",
-                zIndex: 10
+                zIndex: 10,
               }}
             >
               <XMarkIcon style={{ width: "20px", height: "20px" }} />
             </button>
 
-            {/* Contenido con scroll interno */}
-            <div style={{ overflowY: "auto", padding: "24px", display: "flex", flexDirection: "column", gap: "16px", boxSizing: "border-box" }}>
-              
-              {/* Imagen Grande */}
+            <div
+              style={{
+                overflowY: "auto",
+                padding: "24px",
+                display: "flex",
+                flexDirection: "column",
+                gap: "16px",
+                boxSizing: "border-box",
+              }}
+            >
               {noticiaSeleccionada.imagen && (
-                <div style={{ width: "100%", maxHeight: "260px", background: "#0f172a", borderRadius: "12px", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
+                <div
+                  style={{
+                    width: "100%",
+                    maxHeight: "270px",
+                    background: "#0f172a",
+                    borderRadius: "12px",
+                    overflow: "hidden",
+                  }}
+                >
                   <img
                     src={noticiaSeleccionada.imagen}
                     alt={noticiaSeleccionada.titulo}
-                    style={{ width: "100%", maxHeight: "260px", objectFit: "cover" }}
+                    style={{
+                      width: "100%",
+                      height: "270px",
+                      objectFit: "cover",
+                      display: "block",
+                    }}
                   />
                 </div>
               )}
 
               <div>
-                <span style={{ fontSize: "11.5px", color: "#589e38", fontWeight: "600", textTransform: "uppercase", display: "block", marginBottom: "6px" }}>
-                  Publicado el: {new Date(noticiaSeleccionada.fecha).toLocaleString()}
+                <span
+                  style={{
+                    fontSize: "11.5px",
+                    color: "#136442",
+                    fontWeight: 700,
+                    textTransform: "uppercase",
+                    letterSpacing: "0.8px",
+                    display: "block",
+                    marginBottom: "6px",
+                  }}
+                >
+                  Publicado el {formatearFechaCompleta(noticiaSeleccionada.fecha)}
                 </span>
-                <h2 style={{ fontSize: "clamp(18px, 4vw, 22px)", color: "#1e293b", margin: 0, lineHeight: "1.3" }}>
+                <h2
+                  style={{
+                    fontSize: "clamp(18px, 4vw, 23px)",
+                    color: "#0f172a",
+                    margin: 0,
+                    fontWeight: 700,
+                    lineHeight: 1.3,
+                  }}
+                >
                   {noticiaSeleccionada.titulo}
                 </h2>
               </div>
 
-              <div style={{
-                fontSize: "14px",
-                color: "#475569",
-                lineHeight: "1.7",
-                whiteSpace: "pre-wrap",
-                wordBreak: "break-word"
-              }}>
+              <div
+                style={{
+                  fontSize: "14.5px",
+                  color: "#334155",
+                  lineHeight: 1.75,
+                  whiteSpace: "pre-wrap",
+                  wordBreak: "break-word",
+                }}
+              >
                 {noticiaSeleccionada.descripcion}
               </div>
 
-              <div style={{ borderTop: "1px solid #e2e8f0", paddingTop: "12px", marginTop: "8px" }}>
-                <span style={{ fontSize: "13px", color: "#136442", fontWeight: "600" }}>
+              <div
+                style={{
+                  borderTop: "1px solid #e2e8f0",
+                  paddingTop: "14px",
+                  marginTop: "4px",
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: "8px",
+                }}
+              >
+                <span
+                  style={{
+                    fontSize: "13px",
+                    color: "#136442",
+                    fontWeight: 600,
+                  }}
+                >
                   Autor: {noticiaSeleccionada.autor || "Redacción"}
                 </span>
+                <button
+                  type="button"
+                  onClick={() => setNoticiaSeleccionada(null)}
+                  style={{
+                    background: "#136442",
+                    color: "#fff",
+                    border: "none",
+                    borderRadius: "8px",
+                    padding: "8px 18px",
+                    fontSize: "13px",
+                    fontWeight: 600,
+                    cursor: "pointer",
+                  }}
+                >
+                  Cerrar
+                </button>
               </div>
-
             </div>
           </div>
         </div>
       )}
 
       <style>{`
-        /* Ocultar barra de desplazamiento visualmente manteniendo funcionalidad de scroll fluido */
         .carrusel-noticias-container::-webkit-scrollbar {
           display: none;
         }
+        .carrusel-btn {
+          position: absolute;
+          z-index: 10;
+          background: #136442;
+          color: #fff;
+          border: none;
+          width: 42px;
+          height: 42px;
+          border-radius: 50%;
+          font-size: 22px;
+          line-height: 1;
+          cursor: pointer;
+          box-shadow: 0 6px 16px rgba(19, 100, 66, 0.28);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: background-color 0.2s ease, transform 0.2s ease;
+        }
+        .carrusel-btn-left {
+          left: -8px;
+        }
+        .carrusel-btn-right {
+          right: -8px;
+        }
+        .carrusel-btn:hover {
+          background: #0d4a2f;
+          transform: scale(1.06);
+        }
+        .tarjeta-noticia {
+          transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .tarjeta-noticia:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 16px 32px rgba(15, 23, 42, 0.11) !important;
+          border-color: #bbf7d0 !important;
+        }
+        .tarjeta-noticia-img {
+          transition: transform 0.35s ease;
+        }
+        .tarjeta-noticia:hover .tarjeta-noticia-img {
+          transform: scale(1.04);
+        }
+        .tarjeta-noticia:hover .leer-mas-link {
+          color: #0d4a2f;
+        }
+
+        /* Skeleton de carga */
+        .skeleton-card {
+          min-width: 290px;
+          max-width: 320px;
+          width: 100%;
+          background: #fff;
+          border-radius: 16px;
+          border: 1px solid #e2e8f0;
+          overflow: hidden;
+          flex-shrink: 0;
+        }
+        .skeleton-img {
+          height: 176px;
+          background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+          background-size: 200% 100%;
+          animation: shimmer 1.4s infinite;
+        }
+        .skeleton-body {
+          padding: 18px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .skeleton-line {
+          height: 12px;
+          border-radius: 6px;
+          background: linear-gradient(90deg, #e2e8f0 25%, #f1f5f9 50%, #e2e8f0 75%);
+          background-size: 200% 100%;
+          animation: shimmer 1.4s infinite;
+        }
+        .skeleton-line.short { width: 35%; height: 10px; }
+        .skeleton-line.title { width: 85%; height: 16px; }
+        .skeleton-line.medium { width: 65%; }
+
+        @keyframes shimmer {
+          0% { background-position: 200% 0; }
+          100% { background-position: -200% 0; }
+        }
+
         @media (max-width: 768px) {
           .carrusel-btn {
             display: none !important;
           }
           .carrusel-noticias-container {
-            padding: 10px 4px !important;
+            padding: 10px 4px 16px !important;
             gap: 14px !important;
           }
-          .tarjeta-noticia {
-            min-width: 260px !important;
-            max-width: 280px !important;
+          .tarjeta-noticia,
+          .skeleton-card {
+            min-width: 268px !important;
+            max-width: 285px !important;
           }
-        }
-        .tarjeta-noticia:hover {
-          transform: translateY(-4px);
-          box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
-          transition: all 0.3s ease;
-        }
-        .carrusel-btn:hover {
-          background: #467d2c !important;
-          transform: scale(1.05);
         }
       `}</style>
     </>
