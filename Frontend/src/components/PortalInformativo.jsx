@@ -8,8 +8,11 @@ export default function PortalInformativo() {
   const [cargando, setCargando] = useState(true);
   const [noticiaSeleccionada, setNoticiaSeleccionada] = useState(null);
   const [pausado, setPausado] = useState(false);
+  const [noticiaActiva, setNoticiaActiva] = useState(0);
 
   const carruselRef = useRef(null);
+  const tarjetaRefs = useRef([]);
+  const scrollAnimRef = useRef(null);
 
   useEffect(() => {
     fetch(`${API_URL}noticias/`)
@@ -38,32 +41,120 @@ export default function PortalInformativo() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [noticiaSeleccionada]);
 
-  // Avanza o retrocede; si está al final al avanzar, regresa al inicio (y viceversa)
-  const scrollCarrusel = useCallback((direccion) => {
-    const el = carruselRef.current;
-    if (!el) return;
-
-    const anchoTarjeta = 340;
-    const maxScroll = el.scrollWidth - el.clientWidth;
-
-    if (maxScroll <= 0) return;
-
-    if (direccion === "right") {
-      if (el.scrollLeft >= maxScroll - 12) {
-        el.scrollTo({ left: 0, behavior: "smooth" });
-      } else {
-        const destino = Math.min(el.scrollLeft + anchoTarjeta, maxScroll);
-        el.scrollTo({ left: destino, behavior: "smooth" });
+  // Limpiar animación si el componente se desmonta
+  useEffect(() => {
+    return () => {
+      if (scrollAnimRef.current) {
+        cancelAnimationFrame(scrollAnimRef.current);
       }
-    } else {
-      if (el.scrollLeft <= 8) {
-        el.scrollTo({ left: maxScroll, behavior: "smooth" });
-      } else {
-        const destino = Math.max(el.scrollLeft - anchoTarjeta, 0);
-        el.scrollTo({ left: destino, behavior: "smooth" });
-      }
-    }
+    };
   }, []);
+
+  // Sincroniza el punto activo con la tarjeta más cercana al inicio del carrusel
+  const actualizarPuntoActivo = useCallback(() => {
+    const el = carruselRef.current;
+    const tarjetas = tarjetaRefs.current.filter(Boolean);
+    if (!el || tarjetas.length === 0) return;
+
+    const maxScroll = el.scrollWidth - el.clientWidth;
+    if (maxScroll > 0 && el.scrollLeft >= maxScroll - 8) {
+      setNoticiaActiva(tarjetas.length - 1);
+      return;
+    }
+
+    let indiceMasCercano = 0;
+    let menorDistancia = Infinity;
+
+    tarjetas.forEach((tarjeta, idx) => {
+      const distancia = Math.abs(tarjeta.offsetLeft - el.scrollLeft);
+      if (distancia < menorDistancia) {
+        menorDistancia = distancia;
+        indiceMasCercano = idx;
+      }
+    });
+
+    setNoticiaActiva(indiceMasCercano);
+  }, []);
+
+  // Animación suave con easeInOutCubic
+  const animarScroll = useCallback(
+    (el, destino, duracion = 750) => {
+      if (scrollAnimRef.current) {
+        cancelAnimationFrame(scrollAnimRef.current);
+      }
+
+      const inicio = el.scrollLeft;
+      const cambio = destino - inicio;
+      if (Math.abs(cambio) < 1) return;
+
+      const startTime = performance.now();
+      const easeInOutCubic = (t) =>
+        t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+      const paso = (now) => {
+        const elapsed = now - startTime;
+        const progreso = Math.min(elapsed / duracion, 1);
+        el.scrollLeft = inicio + cambio * easeInOutCubic(progreso);
+
+        if (progreso < 1) {
+          scrollAnimRef.current = requestAnimationFrame(paso);
+        } else {
+          scrollAnimRef.current = null;
+          actualizarPuntoActivo();
+        }
+      };
+
+      scrollAnimRef.current = requestAnimationFrame(paso);
+    },
+    [actualizarPuntoActivo]
+  );
+
+  // Ir directamente a una noticia específica desde los puntos
+  const irANoticia = useCallback(
+    (indice) => {
+      const el = carruselRef.current;
+      const tarjeta = tarjetaRefs.current[indice];
+      if (!el || !tarjeta) return;
+
+      const maxScroll = el.scrollWidth - el.clientWidth;
+      const destino = Math.min(tarjeta.offsetLeft, Math.max(0, maxScroll));
+      setNoticiaActiva(indice);
+      animarScroll(el, destino, 750);
+    },
+    [animarScroll]
+  );
+
+  // Avanza o retrocede; si está al final al avanzar, regresa al inicio (y viceversa)
+  const scrollCarrusel = useCallback(
+    (direccion) => {
+      const el = carruselRef.current;
+      if (!el) return;
+
+      const anchoTarjeta = 340;
+      const maxScroll = el.scrollWidth - el.clientWidth;
+
+      if (maxScroll <= 0) return;
+
+      if (direccion === "right") {
+        if (el.scrollLeft >= maxScroll - 12) {
+          setNoticiaActiva(0);
+          animarScroll(el, 0, 900);
+        } else {
+          const destino = Math.min(el.scrollLeft + anchoTarjeta, maxScroll);
+          animarScroll(el, destino, 750);
+        }
+      } else {
+        if (el.scrollLeft <= 8) {
+          setNoticiaActiva(Math.max(0, noticias.length - 1));
+          animarScroll(el, maxScroll, 900);
+        } else {
+          const destino = Math.max(el.scrollLeft - anchoTarjeta, 0);
+          animarScroll(el, destino, 750);
+        }
+      }
+    },
+    [animarScroll, noticias.length]
+  );
 
   // Giro automático mientras no esté pausado ni el modal abierto
   useEffect(() => {
@@ -193,6 +284,7 @@ export default function PortalInformativo() {
             {/* CONTENEDOR DE NOTICIAS */}
             <div
               ref={carruselRef}
+              onScroll={actualizarPuntoActivo}
               className="carrusel-noticias-container"
               style={{
                 display: "flex",
@@ -204,7 +296,6 @@ export default function PortalInformativo() {
                 margin: "0 auto",
                 scrollbarWidth: "none",
                 msOverflowStyle: "none",
-                scrollBehavior: "smooth",
                 boxSizing: "border-box",
               }}
             >
@@ -236,9 +327,12 @@ export default function PortalInformativo() {
                   No hay noticias disponibles en este momento.
                 </div>
               ) : (
-                noticias.map((item) => (
+                noticias.map((item, idx) => (
                   <article
                     key={item.id}
+                    ref={(el) => {
+                      tarjetaRefs.current[idx] = el;
+                    }}
                     className="tarjeta-noticia"
                     onClick={() => setNoticiaSeleccionada(item)}
                     style={{
@@ -413,6 +507,32 @@ export default function PortalInformativo() {
               </button>
             )}
           </div>
+
+          {/* INDICADORES DE PUNTOS DEBAJO DE LAS NOTICIAS */}
+          {!cargando && noticias.length > 1 && (
+            <div
+              className="carrusel-dots"
+              role="tablist"
+              aria-label="Indicador de noticias"
+              onMouseEnter={() => setPausado(true)}
+              onMouseLeave={() => setPausado(false)}
+            >
+              {noticias.map((item, idx) => {
+                const activo = idx === noticiaActiva;
+                return (
+                  <button
+                    key={item.id ?? idx}
+                    type="button"
+                    role="tab"
+                    aria-selected={activo}
+                    aria-label={`Ir a la noticia ${idx + 1}: ${item.titulo}`}
+                    onClick={() => irANoticia(idx)}
+                    className={`carrusel-dot ${activo ? "is-active" : ""}`}
+                  />
+                );
+              })}
+            </div>
+          )}
         </div>
       </section>
 
@@ -620,6 +740,31 @@ export default function PortalInformativo() {
         .carrusel-btn:hover {
           background: #0d4a2f;
           transform: scale(1.06);
+        }
+        .carrusel-dots {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          margin-top: 10px;
+        }
+        .carrusel-dot {
+          width: 10px;
+          height: 10px;
+          padding: 0;
+          border: none;
+          border-radius: 999px;
+          background-color: #cbd5e1;
+          cursor: pointer;
+          transition: width 0.28s ease, background-color 0.28s ease, transform 0.2s ease;
+        }
+        .carrusel-dot:hover {
+          background-color: #86efac;
+          transform: scale(1.15);
+        }
+        .carrusel-dot.is-active {
+          width: 26px;
+          background-color: #16a34a;
         }
         .tarjeta-noticia {
           transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
