@@ -13,7 +13,7 @@ export default function PortalHero() {
         overflow: "hidden",
         display: "flex",
         alignItems: "center",
-        background: "linear-gradient(115deg, #082e1e 0%, #136442 52%, #19734c 100%)",
+        background: "linear-gradient(115deg, #082e1e 0%, #136442 52%, #0e4b31 100%)",
         fontFamily: "'Poppins', sans-serif",
       }}
     >
