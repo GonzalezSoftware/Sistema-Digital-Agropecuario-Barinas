@@ -4,42 +4,48 @@ const SOLUTIONS = [
   {
     img: "https://images.unsplash.com/photo-1591389703635-e15a07b842d7?q=80&w=1333&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     tag: "Catastro y Georreferenciación",
-    title: "Registro de Predios",
+    titleLead: "Registro de",
+    titleAccent: "Predios",
     desc: "Administra información catastral, ubicación y gestión de terrenos.",
     bullets: ["Datos legales y linderos", "Identificación rápida por productor"],
   },
   {
     img: "https://images.unsplash.com/photo-1454179083322-198bb4daae41?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     tag: "Sector Pecuario",
-    title: "Producción Animal",
+    titleLead: "Producción",
+    titleAccent: "Animal",
     desc: "Control de inventario ganadero, reproducción y rendimiento.",
     bullets: ["Seguimiento por rebaño", "Historial sanitario y productivo"],
   },
   {
     img: "https://images.unsplash.com/photo-1554402100-8d1d9f3dff80?q=80&w=687&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     tag: "Sector Agrícola",
-    title: "Producción Vegetal",
+    titleLead: "Producción",
+    titleAccent: "Vegetal",
     desc: "Gestión de ciclos de siembra, cosechas e insumos agrícolas.",
     bullets: ["Planificación por rubro", "Control de hectáreas y rendimientos"],
   },
   {
     img: "https://images.unsplash.com/flagged/photo-1553267252-d100936057c1?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     tag: "Inteligencia Territorial",
-    title: "Estadísticas",
+    titleLead: "Estadísticas",
+    titleAccent: "en vivo",
     desc: "Gráficos visuales y análisis de la actividad agropecuaria.",
     bullets: ["Comparativas municipales", "Indicadores listos para decisión"],
   },
   {
     img: "https://plus.unsplash.com/premium_photo-1661389248634-912a0e92b85d?q=80&w=1467&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     tag: "Documentación Oficial",
-    title: "Reportes",
+    titleLead: "Reportes",
+    titleAccent: "técnicos",
     desc: "Generación de informes detallados de la actividad agropecuaria.",
     bullets: ["Exportación estructurada", "Trazabilidad institucional"],
   },
   {
     img: "https://images.unsplash.com/photo-1512314889357-e157c22f938d?q=80&w=1171&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D",
     tag: "Sincronización Continua",
-    title: "Actualización de Predio",
+    titleLead: "Actualización",
+    titleAccent: "de Predio",
     desc: "Modifica datos catastrales e información pecuaria y vegetal en tiempo real.",
     bullets: ["Cambios sin duplicados", "Registro vigente para el MPPAT"],
   },
@@ -79,6 +85,7 @@ export default function PortalSolucionesIntegrales() {
   }, [pausado, siguiente]);
 
   const actual = SOLUTIONS[activo];
+  const tituloCompleto = `${actual.titleLead} ${actual.titleAccent}`;
   const numeroFormateado = String(activo + 1).padStart(2, "0");
   const totalFormateado = String(SOLUTIONS.length).padStart(2, "0");
 
@@ -110,17 +117,11 @@ export default function PortalSolucionesIntegrales() {
           >
             Soluciones Integrales
           </span>
-          <h2
-            style={{
-              color: "#1b4332",
-              fontSize: "clamp(24px, 4vw, 34px)",
-              margin: "12px 0 6px",
-              fontWeight: 700,
-              letterSpacing: "-0.02em",
-            }}
-          >
-            ¿Qué puedes gestionar hoy?
+          <h2 className="sol-section-title">
+            ¿Qué puedes{" "}
+            <span className="sol-title-accent">gestionar hoy?</span>
           </h2>
+          <div className="sol-divider sol-divider-center" />
           <p style={{ color: "#64748b", fontSize: "14px", margin: 0 }}>
             Pasa el cursor o usa el botón de pausa para detener la transición mientras lees.
           </p>
@@ -148,7 +149,7 @@ export default function PortalSolucionesIntegrales() {
             <div className="sol-media">
               <img
                 src={actual.img}
-                alt={actual.title}
+                alt={tituloCompleto}
                 className="sol-img-kenburns"
               />
               <div className="sol-media-overlay" />
@@ -162,8 +163,11 @@ export default function PortalSolucionesIntegrales() {
             <div className="sol-info">
               <div className="sol-info-body">
                 <span className="sol-tag">{actual.tag}</span>
-                <div className="sol-accent-bar" />
-                <h3 className="sol-title">{actual.title}</h3>
+                <h3 className="sol-title">
+                  {actual.titleLead}{" "}
+                  <span className="sol-title-accent">{actual.titleAccent}</span>
+                </h3>
+                <div className="sol-divider" />
                 <p className="sol-desc">{actual.desc}</p>
 
                 <ul className="sol-bullets">
@@ -212,13 +216,14 @@ export default function PortalSolucionesIntegrales() {
         >
           {SOLUTIONS.map((item, idx) => {
             const esActivo = idx === activo;
+            const etiqueta = `${item.titleLead} ${item.titleAccent}`;
             return (
               <button
-                key={item.title}
+                key={etiqueta}
                 type="button"
                 role="tab"
                 aria-selected={esActivo}
-                aria-label={`Ver ${item.title}`}
+                aria-label={`Ver ${etiqueta}`}
                 onClick={() => irA(idx)}
                 className={`sol-dot ${esActivo ? "is-active" : ""}`}
               >
@@ -239,6 +244,27 @@ export default function PortalSolucionesIntegrales() {
       </div>
 
       <style>{`
+        .sol-section-title {
+          color: #1b4332;
+          font-size: clamp(24px, 4vw, 34px);
+          margin: 12px 0 10px;
+          font-weight: 700;
+          letter-spacing: -0.02em;
+          line-height: 1.18;
+        }
+        .sol-title-accent {
+          color: #589e38;
+        }
+        .sol-divider {
+          width: 54px;
+          height: 4px;
+          border-radius: 999px;
+          background: linear-gradient(90deg, #136442, #86efac);
+          margin-bottom: 16px;
+        }
+        .sol-divider-center {
+          margin: 0 auto 14px;
+        }
         .sol-stage-wrapper {
           position: relative;
           display: flex;
@@ -338,19 +364,13 @@ export default function PortalSolucionesIntegrales() {
           text-transform: uppercase;
           color: #16a34a;
         }
-        .sol-accent-bar {
-          width: 42px;
-          height: 4px;
-          border-radius: 999px;
-          background: linear-gradient(90deg, #16a34a, #589e38);
-          margin: 10px 0 14px;
-        }
         .sol-title {
           color: #1b4332;
           font-size: clamp(22px, 3vw, 30px);
           font-weight: 700;
-          margin: 0 0 12px;
-          line-height: 1.2;
+          margin: 10px 0 10px;
+          line-height: 1.18;
+          letter-spacing: -0.02em;
         }
         .sol-desc {
           color: #475569;
