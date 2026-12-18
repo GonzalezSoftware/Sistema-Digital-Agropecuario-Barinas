@@ -142,49 +142,7 @@ export default function PrediosProduccionHero() {
           </button>
         </div>
       </div>
-
-      {/* Badge flotante de municipios */}
-      <div
-        className="predios-hero-badge"
-        style={{
-          position: "absolute",
-          right: "40px",
-          bottom: "30px",
-          zIndex: 3,
-          background: "#136442",
-          backdropFilter: "blur(8px)",
-          border: "1px solid rgba(134, 239, 172, 0.25)",
-          borderRadius: "12px",
-          padding: "14px 20px",
-          display: "flex",
-          alignItems: "center",
-          gap: "12px",
-        }}
-      >
-        <div style={{ textAlign: "center" }}>
-          <div style={{ fontSize: "20px", fontWeight: 700, color: "#fff" }}>
-            12
-          </div>
-          <div style={{ fontSize: "11px", color: "rgba(255, 255, 255, 0.7)" }}>
-            Municipios
-          </div>
-        </div>
-        <div
-          style={{
-            width: "1px",
-            height: "32px",
-            background: "rgba(255, 255, 255, 0.22)",
-          }}
-        />
-        <div style={{ textAlign: "center" }}>
-          <div style={{ fontSize: "20px", fontWeight: 700, color: "#fff" }}>
-            100%
-          </div>
-          <div style={{ fontSize: "11px", color: "rgba(255, 255, 255, 0.7)" }}>
-            Verificado
-          </div>
-        </div>
-      </div>
+      
 
       {/* Estilos responsivos y botones */}
       <style>{`
