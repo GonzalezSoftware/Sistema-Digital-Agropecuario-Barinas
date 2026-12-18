@@ -1,5 +1,6 @@
 import logo from "../../assets/gobierno.jpg";
 import escudo from "../../assets/logo2.jpg";
+import agrova from "../../assets/logo_agrova.png";
 import { useNavigate } from "react-router-dom";
 import React, { useState } from "react";
 import PrediosProduccionHero from "../../components/PrediosProduccionHero";
@@ -22,7 +23,7 @@ export default function PrediosPage() {
       <GlobalStyles />
 
       {/* Navbar Fijo */}
-      <PrediosProduccionNavbar logo={logo} escudo={escudo} />
+      <PrediosProduccionNavbar agrova={agrova} logo={logo} escudo={escudo} />
 
       {/* Hero */}
       <PrediosProduccionHero />
@@ -46,13 +47,13 @@ export default function PrediosPage() {
       />
 
       {/* Footer */}
-      <Footer logo={logo} escudo={escudo} NAV_ITEMS={NAV_ITEMS} />
+      <Footer logo={logo} agrova={agrova} escudo={escudo} NAV_ITEMS={NAV_ITEMS} />
 
     </div>
   );
 }
 
-function PrediosProduccionNavbar({ logo, escudo }) {
+function PrediosProduccionNavbar({ agrova, logo, escudo }) {
   const navigate = useNavigate();
   const [menuAbierto, setMenuAbierto] = useState(false);
 
@@ -64,11 +65,12 @@ function PrediosProduccionNavbar({ logo, escudo }) {
         boxShadow: "0 2px 12px rgba(0,0,0,0.08)", position: "fixed", top: 0, left: 0, width: "100%", zIndex: 100,
         fontFamily: "'Poppins', sans-serif", boxSizing: "border-box",
       }}>
-        {/* Logo + Escudo + Texto Institucional */}
+        {/* Agrova + Logo + Escudo + Texto Institucional */}
         <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
           <div style={{ display: "flex", alignItems: "center", gap: "10px", cursor: "pointer" }} onClick={() => navigate("/")}>
-            {logo && <img src={logo} alt="Gobierno Bolivariano de Venezuela" style={{ height: 38 }} />}
-            {escudo && <img src={escudo} alt="Logo MPPAT" style={{ height: 30 }} />}
+            {agrova && <img src={agrova} alt="Logo Agrova" style={{ height: 36, objectFit: "contain" }} />}
+            {logo && <img src={logo} alt="Gobierno Bolivariano de Venezuela" style={{ height: 38, objectFit: "contain" }} />}
+            {escudo && <img src={escudo} alt="Logo MPPAT" style={{ height: 30, objectFit: "contain" }} />}
           </div>
           <span className="texto-institucional" style={{
             fontSize: "12px", color: "#888", fontStyle: "italic",

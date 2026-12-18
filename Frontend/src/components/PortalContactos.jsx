@@ -83,7 +83,6 @@ export default function PortalContactos() {
         <div className="ct-header">
           <span className="ct-badge">Contacto</span>
           <h2 className="ct-title">¿Tienes alguna pregunta?</h2>
-          <div className="ct-divider" />
           <p className="ct-subtitle">
             Estamos disponibles para orientarte sobre el uso del sistema
             agropecuario del estado Barinas.
