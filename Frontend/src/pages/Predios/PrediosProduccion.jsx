@@ -59,18 +59,18 @@ function PrediosProduccionNavbar({ agrova, logo, escudo }) {
 
   return (
     <>
-      <nav style={{
+      <nav className="predios-navbar" style={{
         display: "flex", alignItems: "center", justifyContent: "space-between",
         padding: "0 24px", height: "68px", backgroundColor: "#fff",
         boxShadow: "0 2px 12px rgba(0,0,0,0.08)", position: "fixed", top: 0, left: 0, width: "100%", zIndex: 100,
         fontFamily: "'Poppins', sans-serif", boxSizing: "border-box",
       }}>
         {/* Agrova + Logo + Escudo + Texto Institucional */}
-        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", cursor: "pointer" }} onClick={() => navigate("/")}>
-            {agrova && <img src={agrova} alt="Logo Agrova" style={{ height: 36, objectFit: "contain" }} />}
-            {logo && <img src={logo} alt="Gobierno Bolivariano de Venezuela" style={{ height: 38, objectFit: "contain" }} />}
-            {escudo && <img src={escudo} alt="Logo MPPAT" style={{ height: 30, objectFit: "contain" }} />}
+        <div className="predios-brand-group" style={{ display: "flex", alignItems: "center", gap: "12px", minWidth: 0 }}>
+          <div className="predios-logos" style={{ display: "flex", alignItems: "center", gap: "10px", cursor: "pointer" }} onClick={() => navigate("/")}>
+            {agrova && <img src={agrova} alt="Logo Agrova" className="nav-logo nav-logo-agrova" />}
+            {logo && <img src={logo} alt="Gobierno Bolivariano de Venezuela" className="nav-logo nav-logo-gov" />}
+            {escudo && <img src={escudo} alt="Logo MPPAT" className="nav-logo nav-logo-shield" />}
           </div>
           <span className="texto-institucional" style={{
             fontSize: "12px", color: "#888", fontStyle: "italic",
@@ -107,7 +107,8 @@ function PrediosProduccionNavbar({ agrova, logo, escudo }) {
           className="btn-hamburguesa"
           style={{
             display: "none", background: "none", border: "none", 
-            cursor: "pointer", fontSize: "24px", color: "#1b4332", padding: "4px"
+            cursor: "pointer", fontSize: "24px", color: "#1b4332", padding: "4px",
+            flexShrink: 0
           }}
           aria-label="Abrir menú"
         >
@@ -147,7 +148,39 @@ function PrediosProduccionNavbar({ agrova, logo, escudo }) {
       )}
 
       <style>{`
+        .nav-logo {
+          object-fit: contain;
+          display: block;
+        }
+        .nav-logo-agrova {
+          height: 36px;
+        }
+        .nav-logo-gov {
+          height: 38px;
+        }
+        .nav-logo-shield {
+          height: 30px;
+        }
+
         @media (max-width: 768px) {
+          .predios-navbar {
+            padding: 0 12px !important;
+          }
+          .predios-logos {
+            gap: 6px !important;
+          }
+          .nav-logo-agrova {
+            height: 24px;
+            max-width: 76px;
+          }
+          .nav-logo-gov {
+            height: 26px;
+            max-width: 68px;
+          }
+          .nav-logo-shield {
+            height: 22px;
+            max-width: 44px;
+          }
           .nav-desktop-buttons {
             display: none !important;
           }
