@@ -170,13 +170,13 @@ function PrediosProduccionNavbar({ agrova, logo, escudo }) {
             gap: 8px !important;
           }
           .nav-logo-agrova {
-            height: 33px;
+            height: 31px;
           }
           .nav-logo-gov {
-            height: 35px;
+            height: 33px;
           }
           .nav-logo-shield {
-            height: 29px;
+            height: 27px;
           }
           .nav-desktop-buttons {
             display: none !important;
