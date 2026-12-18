@@ -75,11 +75,8 @@ export default function PortalSobreNosotros() {
             <div className="sn-pillars">
               {PILARES.map((pilar) => (
                 <div key={pilar.titulo} className="sn-pillar-card">
-                  <span className="sn-pillar-dot" />
-                  <div>
-                    <strong className="sn-pillar-title">{pilar.titulo}</strong>
-                    <p className="sn-pillar-desc">{pilar.detalle}</p>
-                  </div>
+                  <strong className="sn-pillar-title">{pilar.titulo}</strong>
+                  <p className="sn-pillar-desc">{pilar.detalle}</p>
                 </div>
               ))}
             </div>
@@ -191,10 +188,10 @@ export default function PortalSobreNosotros() {
           background: #ffffff;
           border: 1px solid #e2ece6;
           border-radius: 14px;
-          padding: 14px;
+          padding: 16px 14px;
           display: flex;
           flex-direction: column;
-          gap: 6px;
+          gap: 4px;
           box-shadow: 0 6px 18px rgba(19, 100, 66, 0.04);
           transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
         }
@@ -203,23 +200,17 @@ export default function PortalSobreNosotros() {
           border-color: #86efac;
           box-shadow: 0 14px 26px rgba(19, 100, 66, 0.1);
         }
-        .sn-pillar-dot {
-          width: 8px;
-          height: 8px;
-          border-radius: 50%;
-          background: #16a34a;
-        }
         .sn-pillar-title {
           display: block;
           color: #1b4332;
-          font-size: 13px;
+          font-size: 13.5px;
           font-weight: 700;
         }
         .sn-pillar-desc {
-          margin: 3px 0 0;
+          margin: 2px 0 0;
           color: #64748b;
-          font-size: 11.5px;
-          line-height: 1.45;
+          font-size: 12px;
+          line-height: 1.5;
         }
 
         .sn-media-column {
