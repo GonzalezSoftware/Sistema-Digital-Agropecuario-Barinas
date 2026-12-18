@@ -6,6 +6,7 @@ import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
 
 // Importaciones de Assets y Componentes compartidos
+import agrova from "../../assets/logo_agrova.png";
 import logo from "../../assets/gobierno.jpg";
 import escudo from "../../assets/logo2.jpg";
 import Footer from "../../components/Footer";
@@ -562,37 +563,78 @@ export default function Productores() {
 
     return (
         <div style={{ fontFamily: "'Poppins', sans-serif", overflowX: "hidden" }}>
-            {/* NAVBAR SIMPLE SIN BOTÓN HAMBURGUESA - LOGOS IGUALES AL NAVBAR PRINCIPAL */}
-            <nav style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 24px", height: "68px", backgroundColor: "#fff", boxShadow: "0 2px 12px rgba(0,0,0,0.08)", position: "sticky", top: 0, zIndex: 100 }}>
-                <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: "12px", cursor: "pointer" }} onClick={() => navigate("/")}>
-                        <img src={logo} alt="Gobierno Bolivariano de Venezuela" style={{ height: 38 }} />
-                        <img src={escudo} alt="Logo MPPAT" style={{ height: 30 }} />
+            {/* NAVBAR SIMPLE SIN BOTÓN HAMBURGUESA - AGROVA PRIMERO + LOGOS RESPONSIVOS */}
+            <nav className="productores-navbar" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 24px", height: "68px", backgroundColor: "#fff", boxShadow: "0 2px 12px rgba(0,0,0,0.08)", position: "sticky", top: 0, zIndex: 100 }}>
+                <div style={{ display: "flex", alignItems: "center", gap: "16px", minWidth: 0 }}>
+                    <div className="productores-logos" style={{ display: "flex", alignItems: "center", gap: "12px", cursor: "pointer" }} onClick={() => navigate("/")}>
+                        <img src={agrova} alt="Logo Agrova" className="prod-nav-logo prod-nav-logo-agrova" />
+                        <img src={logo} alt="Gobierno Bolivariano de Venezuela" className="prod-nav-logo prod-nav-logo-gov" />
+                        <img src={escudo} alt="Logo MPPAT" className="prod-nav-logo prod-nav-logo-shield" />
                     </div>
                     <span className="texto-institucional" style={{ fontSize: "12px", color: "#888", fontStyle: "italic", lineHeight: 1.4, borderLeft: "2px solid #e0e0e0", paddingLeft: "12px" }}>
                         Estado Barinas<br /><strong style={{ color: "#589e38", fontStyle: "normal" }}>Venezuela</strong>
                     </span>
                 </div>
 
-                <button onClick={() => navigate("/")} style={{ background: "none", border: "1.5px solid #aaa", color: "#666", padding: "8px 16px", borderRadius: "6px", cursor: "pointer", fontSize: "13px", whiteSpace: "nowrap" }}>
+                <button onClick={() => navigate("/")} style={{ background: "none", border: "1.5px solid #aaa", color: "#666", padding: "8px 16px", borderRadius: "6px", cursor: "pointer", fontSize: "13px", whiteSpace: "nowrap", flexShrink: 0 }}>
                     ← 
                 </button>
             </nav>
 
             {/* HERO PRODUCTORES */}
-            <div id="productor-info" className="portal-hero-container" style={{ position: "relative", minHeight: "480px", overflow: "hidden", display: "flex", alignItems: "center", background: "linear-gradient(120deg, #0a3d24 0%, #136442 55%, #1a7a50 100%)" }}>
-                <div style={{ position: "absolute", top: 0, left: 0, right: 0, bottom: 0, backgroundImage: "radial-gradient(circle at 20% 50%, rgba(255,255,255,0.03) 0%, transparent 50%), radial-gradient(circle at 80% 20%, rgba(255,255,255,0.04) 0%, transparent 40%)", zIndex: 1 }} />
-                <img src="https://images.unsplash.com/photo-1602867741746-6df80f40b3f6?q=80&w=735&auto=format&fit=crop" alt="Productores" className="hero-bg-img" style={{ position: "absolute", right: 0, top: 0, width: "52%", height: "100%", objectFit: "cover", opacity: 0.3, clipPath: "polygon(10% 0%, 100% 0%, 100% 100%, 0% 100%)" }} />
-
-                <div className="hero-content" style={{ position: "relative", zIndex: 3, padding: "50px 24px", maxWidth: "640px" }}>
-                    <div style={{ display: "inline-flex", alignItems: "center", gap: "8px", background: "rgba(255,255,255,0.1)", borderRadius: "20px", padding: "6px 14px", marginBottom: "20px" }}>
-                        <div style={{ width: "6px", height: "6px", borderRadius: "50%", background: "#4ade80" }} />
-                        <span style={{ fontSize: "11px", fontWeight: 600, letterSpacing: "2px", textTransform: "uppercase", color: "rgba(255,255,255,0.8)" }}>Módulo de Información — MPPAT</span>
-                    </div>
-                    <h1 style={{ color: "#fff", fontSize: "clamp(28px, 4vw, 42px)", fontWeight: 700, lineHeight: 1.15, margin: "0 0 18px" }}>Consulta y Gestión<br /><span style={{ color: "#86efac" }}>de Datos del Productor</span></h1>
-                    <p style={{ color: "rgba(255,255,255,0.75)", fontSize: "15px", lineHeight: 1.8, margin: "0 0 36px" }}>Ingrese su número de cédula para acceder a su ficha técnica, historial de predios y registros actualizados ante el sistema agropecuario del estado Barinas.</p>
+            <section
+                id="productor-info"
+                className="portal-hero-container"
+                style={{
+                    position: "relative",
+                    minHeight: "530px",
+                    overflow: "hidden",
+                    display: "flex",
+                    alignItems: "center",
+                    background: "linear-gradient(115deg, #082e1e 0%, #136442 52%, #0e4b31 100%)",
+                    fontFamily: "'Poppins', sans-serif",
+                }}
+            >
+                <div
+                    style={{
+                        position: "absolute",
+                        inset: 0,
+                        background:
+                            "radial-gradient(circle at 18% 25%, rgba(134, 239, 172, 0.14), transparent 48%)",
+                        pointerEvents: "none",
+                        zIndex: 1,
+                    }}
+                />
+                <div className="prod-hero-media-wrapper" style={{ zIndex: 1 }}>
+                    <img
+                        src="https://images.unsplash.com/photo-1602867741746-6df80f40b3f6?q=80&w=735&auto=format&fit=crop"
+                        alt="Productores"
+                        className="hero-bg-img"
+                    />
+                    <div className="prod-hero-img-overlay" />
                 </div>
-            </div>
+
+                <div className="hero-content" style={{ position: "relative", zIndex: 3, padding: "64px 80px", maxWidth: "640px" }}>
+                    <div
+                        className="prod-hero-badge"
+                        style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: "8px",
+                            background: "rgba(255, 255, 255, 0.12)",
+                            border: "1px solid rgba(134, 239, 172, 0.3)",
+                            borderRadius: "999px",
+                            padding: "6px 14px",
+                            marginBottom: "20px",
+                        }}
+                    >
+                        <div style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#86efac" }} />
+                        <span style={{ fontSize: "11.5px", fontWeight: 600, letterSpacing: "1.4px", textTransform: "uppercase", color: "#dcfce7" }}>Módulo de Información — MPPAT</span>
+                    </div>
+                    <h1 style={{ color: "#fff", fontSize: "clamp(32px, 4.6vw, 44px)", fontWeight: 700, lineHeight: 1.15, margin: "0 0 18px", letterSpacing: "-0.02em" }}>Consulta y Gestión<br /><span style={{ color: "#86efac" }}>de Datos del Productor</span></h1>
+                    <p style={{ color: "rgba(255, 255, 255, 0.88)", fontSize: "15px", lineHeight: 1.7, margin: "0 0 34px", maxWidth: "510px" }}>Ingrese su número de cédula para acceder a su ficha técnica, historial de predios y registros actualizados ante el sistema agropecuario del estado Barinas.</p>
+                </div>
+            </section>
 
             {/* SECCIÓN DE CONSULTA */}
             <div style={{ padding: "40px 16px", display: "flex", justifyContent: "center", background: "#f8faf9" }}>
@@ -655,47 +697,120 @@ export default function Productores() {
                                             display: "flex",
                                             alignItems: "center",
                                             justifyContent: "center",
-                                            gap: "6px",
-                                            boxShadow: "0 2px 4px rgba(0,0,0,0.05)",
-                                            transition: "background-color 0.2s",
-                                            boxSizing: "border-box"
+                                            gap: "8px"
                                         }}
                                     >
-                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                                            <polyline points="7 10 12 15 17 10" />
-                                            <line x1="12" y1="15" x2="12" y2="3" />
-                                        </svg>
-                                        Exportar Documento
+                                        Exportar Ficha Técnica (PDF)
                                     </button>
                                 </div>
                             ) : (
-                                <p style={{ color: "#991b1b", margin: 0, fontSize: "14px" }}>No se encontró un productor con esa cédula.</p>
+                                <p style={{ color: "#991b1b", margin: 0, fontSize: "14px" }}>
+                                    No se encontró ningún productor registrado con esa cédula.
+                                </p>
                             )}
                         </div>
                     )}
                 </div>
             </div>
 
-            <Footer logo={logo} escudo={escudo} NAV_ITEMS={NAV_ITEMS} />
+            <Footer agrova={agrova} logo={logo} escudo={escudo} NAV_ITEMS={NAV_ITEMS} />
 
-            {/* ESTILOS MEDIA QUERY PARA MÓVILES */}
             <style>{`
+                .prod-nav-logo {
+                    object-fit: contain;
+                    display: block;
+                }
+                .prod-nav-logo-agrova {
+                    height: 36px;
+                }
+                .prod-nav-logo-gov {
+                    height: 38px;
+                }
+                .prod-nav-logo-shield {
+                    height: 30px;
+                }
+                .prod-hero-media-wrapper {
+                    position: absolute;
+                    right: 0;
+                    top: 0;
+                    width: 54%;
+                    height: 100%;
+                    clip-path: polygon(10% 0%, 100% 0%, 100% 100%, 0% 100%);
+                }
+                .hero-bg-img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    opacity: 0.62;
+                    display: block;
+                }
+                .prod-hero-img-overlay {
+                    position: absolute;
+                    inset: 0;
+                    background: linear-gradient(
+                        90deg,
+                        rgba(19, 100, 66, 0.85) 0%,
+                        rgba(19, 100, 66, 0.25) 45%,
+                        rgba(8, 46, 30, 0.35) 100%
+                    );
+                    pointer-events: none;
+                }
+
+                @media (max-width: 900px) {
+                    .hero-content {
+                        padding: 52px 32px !important;
+                        max-width: 100% !important;
+                    }
+                    .prod-hero-media-wrapper {
+                        width: 100%;
+                        clip-path: none;
+                    }
+                    .hero-bg-img {
+                        opacity: 0.26;
+                    }
+                    .prod-hero-img-overlay {
+                        background: linear-gradient(
+                            180deg,
+                            rgba(8, 46, 30, 0.72) 0%,
+                            rgba(19, 100, 66, 0.88) 100%
+                        );
+                    }
+                }
+
                 @media (max-width: 768px) {
+                    .productores-navbar {
+                        padding: 0 12px !important;
+                    }
+                    .productores-logos {
+                        gap: 8px !important;
+                    }
+                    .prod-nav-logo-agrova {
+                        height: 31px;
+                    }
+                    .prod-nav-logo-gov {
+                        height: 33px;
+                    }
+                    .prod-nav-logo-shield {
+                        height: 27px;
+                    }
                     .texto-institucional {
                         display: none !important;
                     }
                     .portal-hero-container {
+                        min-height: 460px !important;
                         text-align: center;
                     }
                     .hero-content {
-                        padding: 40px 16px !important;
-                        max-width: 100% !important;
+                        padding: 44px 20px !important;
+                        width: 100%;
                     }
-                    .hero-bg-img {
-                        width: 100% !important;
-                        opacity: 0.15 !important;
-                        clip-path: none !important;
+                    .prod-hero-badge {
+                        margin-left: auto;
+                        margin-right: auto;
+                    }
+                    .hero-content p {
+                        margin-left: auto;
+                        margin-right: auto;
                     }
                 }
             `}</style>
