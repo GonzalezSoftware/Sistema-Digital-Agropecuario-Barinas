@@ -36,8 +36,6 @@ export default function Footer({ logo, agrova, escudo, NAV_ITEMS = [] }) {
 
   return (
     <footer className="ft-root">
-      <div className="ft-top-accent" aria-hidden="true" />
-
       <div className="ft-inner">
         {/* Columna 1 - Logos y descripción */}
         <div className="ft-brand-col">
@@ -110,7 +108,6 @@ export default function Footer({ logo, agrova, escudo, NAV_ITEMS = [] }) {
         {/* Columna 2 - Navegación */}
         <div>
           <h4 className="ft-heading">Navegación</h4>
-          <div className="ft-heading-rule" />
           <ul className="ft-nav-list">
             {NAV_ITEMS.map((item) => (
               <li key={item.label}>
@@ -126,7 +123,6 @@ export default function Footer({ logo, agrova, escudo, NAV_ITEMS = [] }) {
         {/* Columna 3 - Contacto rápido */}
         <div>
           <h4 className="ft-heading">Contacto</h4>
-          <div className="ft-heading-rule" />
           <div className="ft-contact-list">
             <div className="ft-contact-item">
               <span className="ft-contact-icon">
@@ -202,10 +198,9 @@ export default function Footer({ logo, agrova, escudo, NAV_ITEMS = [] }) {
       <div className="ft-bottom-wrap">
         <div className="ft-bottom">
           <span>
-            © 2026 Sistema Digital Agropecuario, Estado Barinas. Todos los
-            derechos reservados.
+            © 2026 AGROVA · Sistema Digital Agropecuario. González Software —
+            Todos los derechos reservados.
           </span>
-          <span className="ft-bottom-tag">Agrova · MPPAT Barinas</span>
         </div>
       </div>
 
@@ -215,11 +210,6 @@ export default function Footer({ logo, agrova, escudo, NAV_ITEMS = [] }) {
           color: #555;
           font-family: 'Poppins', sans-serif;
           border-top: 1px solid #e2ece6;
-        }
-        .ft-top-accent {
-          height: 4px;
-          width: 100%;
-          background: linear-gradient(90deg, #082e1e 0%, #136442 50%, #589e38 100%);
         }
         .ft-inner {
           max-width: 1120px;
@@ -291,16 +281,9 @@ export default function Footer({ logo, agrova, escudo, NAV_ITEMS = [] }) {
           color: #1b4332;
           font-size: 13.5px;
           font-weight: 700;
-          margin: 0 0 8px;
+          margin: 0 0 16px;
           text-transform: uppercase;
           letter-spacing: 1.2px;
-        }
-        .ft-heading-rule {
-          width: 34px;
-          height: 3px;
-          border-radius: 999px;
-          background: linear-gradient(90deg, #136442, #86efac);
-          margin-bottom: 16px;
         }
         .ft-nav-list {
           list-style: none;
@@ -384,16 +367,11 @@ export default function Footer({ logo, agrova, escudo, NAV_ITEMS = [] }) {
           margin: 0 auto;
           padding: 16px 0;
           display: flex;
-          justify-content: space-between;
+          justify-content: center;
           align-items: center;
-          flex-wrap: wrap;
-          gap: 10px;
+          text-align: center;
           font-size: 12px;
           color: #64748b;
-        }
-        .ft-bottom-tag {
-          font-weight: 600;
-          color: #136442;
         }
         @media (max-width: 900px) {
           .ft-inner {
@@ -407,10 +385,6 @@ export default function Footer({ logo, agrova, escudo, NAV_ITEMS = [] }) {
           .ft-inner {
             grid-template-columns: 1fr;
             gap: 28px;
-          }
-          .ft-bottom {
-            justify-content: center;
-            text-align: center;
           }
         }
       `}</style>
