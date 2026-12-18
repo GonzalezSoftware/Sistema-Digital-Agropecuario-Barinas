@@ -144,7 +144,7 @@ export default function PortalSolucionesIntegrales() {
           </button>
 
           <div key={`${activo}-${animKey}`} className="sol-card-grande sol-enter">
-            {/* Columna de imagen */}
+            {/* Columna de imagen (tamaño fijo uniforme) */}
             <div className="sol-media">
               <img
                 src={actual.img}
@@ -160,7 +160,7 @@ export default function PortalSolucionesIntegrales() {
 
             {/* Columna de contenido */}
             <div className="sol-info">
-              <div>
+              <div className="sol-info-body">
                 <span className="sol-tag">{actual.tag}</span>
                 <div className="sol-accent-bar" />
                 <h3 className="sol-title">{actual.title}</h3>
@@ -249,12 +249,13 @@ export default function PortalSolucionesIntegrales() {
           width: 100%;
           display: grid;
           grid-template-columns: 1.15fr 1fr;
-          min-height: 410px;
+          height: 430px;
           background: #ffffff;
           border-radius: 22px;
           overflow: hidden;
           border: 1px solid #dce8e1;
           box-shadow: 0 20px 45px rgba(19, 100, 66, 0.1);
+          box-sizing: border-box;
         }
         .sol-enter {
           animation: solFadeSlide 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -271,7 +272,8 @@ export default function PortalSolucionesIntegrales() {
         }
         .sol-media {
           position: relative;
-          min-height: 320px;
+          width: 100%;
+          height: 100%;
           overflow: hidden;
           background: #0d3b27;
         }
@@ -279,6 +281,7 @@ export default function PortalSolucionesIntegrales() {
           width: 100%;
           height: 100%;
           object-fit: cover;
+          object-position: center;
           display: block;
           animation: solZoom ${INTERVALO_MS + 900}ms ease-out forwards;
         }
@@ -315,11 +318,17 @@ export default function PortalSolucionesIntegrales() {
           font-size: 16px;
         }
         .sol-info {
-          padding: 36px 38px;
+          height: 100%;
+          padding: 34px 38px;
           display: flex;
           flex-direction: column;
           justify-content: space-between;
-          gap: 24px;
+          gap: 20px;
+          box-sizing: border-box;
+          overflow-y: auto;
+        }
+        .sol-info-body {
+          min-width: 0;
         }
         .sol-tag {
           display: inline-block;
@@ -383,6 +392,7 @@ export default function PortalSolucionesIntegrales() {
           align-items: center;
           gap: 12px;
           flex-wrap: wrap;
+          flex-shrink: 0;
         }
         .sol-pause-btn {
           border: 1.5px solid #16a34a;
@@ -478,22 +488,28 @@ export default function PortalSolucionesIntegrales() {
         @media (max-width: 860px) {
           .sol-card-grande {
             grid-template-columns: 1fr;
-            min-height: auto;
-          }
-          .sol-media {
-            min-height: 240px;
-            max-height: 270px;
+            grid-template-rows: 250px 330px;
+            height: 580px;
           }
           .sol-info {
-            padding: 26px 22px;
+            padding: 24px 22px;
           }
-          .sol-nav-prev { left: 8px; top: 120px; }
-          .sol-nav-next { right: 8px; top: 120px; }
+          .sol-nav-prev { left: 8px; top: 125px; }
+          .sol-nav-next { right: 8px; top: 125px; }
           .sol-nav-btn {
             width: 38px;
             height: 38px;
             font-size: 22px;
           }
+        }
+
+        @media (max-width: 520px) {
+          .sol-card-grande {
+            grid-template-rows: 210px 350px;
+            height: 560px;
+          }
+          .sol-nav-prev { left: 8px; top: 105px; }
+          .sol-nav-next { right: 8px; top: 105px; }
         }
       `}</style>
     </section>
