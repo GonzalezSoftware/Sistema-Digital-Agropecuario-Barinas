@@ -151,7 +151,7 @@ export default function PrediosProduccionHero() {
           right: "40px",
           bottom: "30px",
           zIndex: 3,
-          background: "rgba(8, 46, 30, 0.72)",
+          background: "#136442",
           backdropFilter: "blur(8px)",
           border: "1px solid rgba(134, 239, 172, 0.25)",
           borderRadius: "12px",
@@ -177,7 +177,7 @@ export default function PrediosProduccionHero() {
           }}
         />
         <div style={{ textAlign: "center" }}>
-          <div style={{ fontSize: "20px", fontWeight: 700, color: "#86efac" }}>
+          <div style={{ fontSize: "20px", fontWeight: 700, color: "#fff" }}>
             100%
           </div>
           <div style={{ fontSize: "11px", color: "rgba(255, 255, 255, 0.7)" }}>
