@@ -8,6 +8,7 @@ import PortalContactos from "../components/PortalContactos";
 import Footer from "../components/Footer";
 import escudo from "../assets/logo2.jpg";
 import logo from "../assets/gobierno.jpg";
+import agrova from "../assets/logo_agrova.png";
 
 import {
   NAV_ITEMS,
@@ -23,7 +24,7 @@ export default function HomePage() {
       <PortalSolucionesIntegrales />
       <PortalSobreNosotros />
       <PortalContactos />
-      <Footer logo={logo} escudo={escudo} NAV_ITEMS={NAV_ITEMS} />
+      <Footer logo={logo} agrova={agrova} escudo={escudo} NAV_ITEMS={NAV_ITEMS} />
     </div>
   );
 }
