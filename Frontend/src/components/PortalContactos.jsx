@@ -82,9 +82,7 @@ export default function PortalContactos() {
         {/* Encabezado */}
         <div className="ct-header">
           <span className="ct-badge">Contacto</span>
-          <h2 className="ct-title">
-            ¿Tienes alguna <span className="ct-title-accent">pregunta?</span>
-          </h2>
+          <h2 className="ct-title">¿Tienes alguna pregunta?</h2>
           <div className="ct-divider" />
           <p className="ct-subtitle">
             Estamos disponibles para orientarte sobre el uso del sistema
@@ -170,9 +168,7 @@ export default function PortalContactos() {
             {cargando ? (
               <div className="ct-skeleton" />
             ) : (
-              <a href={`tel:${telefonoMostrar}`} className="ct-value ct-link">
-                {telefonoMostrar}
-              </a>
+              <span className="ct-value">{telefonoMostrar}</span>
             )}
             <span className="ct-hint">Línea directa de orientación</span>
           </article>
@@ -241,9 +237,6 @@ export default function PortalContactos() {
           margin: 12px 0 10px;
           letter-spacing: -0.02em;
           line-height: 1.18;
-        }
-        .ct-title-accent {
-          color: #589e38;
         }
         .ct-divider {
           width: 54px;
