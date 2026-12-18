@@ -68,8 +68,7 @@ export default function PortalSobreNosotros() {
             </p>
 
             <p className="sn-copy">
-              Barinas, tierra llanera y de gran vocación agropecuaria, merece
-              una herramienta a la altura de su potencial productivo.
+              Cada cosecha, cada rebaño y cada jornada de trabajo merecen registros claros, respaldos confiables y decisiones rápidas que acompañen el ritmo real del campo
             </p>
 
             <div className="sn-pillars">
