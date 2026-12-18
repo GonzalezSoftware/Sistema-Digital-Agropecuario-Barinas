@@ -167,19 +167,19 @@ function PrediosProduccionNavbar({ agrova, logo, escudo }) {
             padding: 0 12px !important;
           }
           .predios-logos {
-            gap: 6px !important;
+            gap: 8px !important;
           }
           .nav-logo-agrova {
-            height: 24px;
-            max-width: 76px;
+            height: 30px;
+            max-width: 92px;
           }
           .nav-logo-gov {
-            height: 26px;
-            max-width: 68px;
+            height: 32px;
+            max-width: 82px;
           }
           .nav-logo-shield {
-            height: 22px;
-            max-width: 44px;
+            height: 26px;
+            max-width: 54px;
           }
           .nav-desktop-buttons {
             display: none !important;
