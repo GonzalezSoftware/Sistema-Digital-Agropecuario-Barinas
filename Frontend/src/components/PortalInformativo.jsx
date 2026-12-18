@@ -8,7 +8,8 @@ export default function PortalInformativo() {
   const [cargando, setCargando] = useState(true);
   const [noticiaSeleccionada, setNoticiaSeleccionada] = useState(null);
   const [pausado, setPausado] = useState(false);
-  const [noticiaActiva, setNoticiaActiva] = useState(0);
+  const [tarjetasVisibles, setTarjetasVisibles] = useState(3);
+  const [paginaActiva, setPaginaActiva] = useState(0);
 
   const carruselRef = useRef(null);
   const tarjetaRefs = useRef([]);
@@ -28,6 +29,42 @@ export default function PortalInformativo() {
         setCargando(false);
       });
   }, []);
+
+  // Calcula cuántas tarjetas caben realmente en el ancho visible del carrusel
+  const recalcularVisibles = useCallback(() => {
+    const el = carruselRef.current;
+    const primeraTarjeta = tarjetaRefs.current[0];
+    if (!el || !primeraTarjeta) return;
+
+    const anchoTarjeta = primeraTarjeta.offsetWidth || 320;
+    const gap = window.innerWidth <= 768 ? 14 : 20;
+    const calculadas = Math.max(
+      1,
+      Math.round((el.clientWidth + gap) / (anchoTarjeta + gap))
+    );
+
+    setTarjetasVisibles(Math.min(calculadas, Math.max(1, noticias.length)));
+  }, [noticias.length]);
+
+  useEffect(() => {
+    if (cargando || noticias.length === 0) return;
+
+    recalcularVisibles();
+    const el = carruselRef.current;
+    if (!el || typeof ResizeObserver === "undefined") {
+      window.addEventListener("resize", recalcularVisibles);
+      return () => window.removeEventListener("resize", recalcularVisibles);
+    }
+
+    const observer = new ResizeObserver(recalcularVisibles);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [cargando, noticias.length, recalcularVisibles]);
+
+  const totalPaginas =
+    noticias.length <= tarjetasVisibles
+      ? 1
+      : noticias.length - tarjetasVisibles + 1;
 
   // Permitir cerrar el modal con la tecla Escape
   useEffect(() => {
@@ -50,15 +87,15 @@ export default function PortalInformativo() {
     };
   }, []);
 
-  // Sincroniza el punto activo con la tarjeta más cercana al inicio del carrusel
+  // Sincroniza el punto activo con la ventana visible actual
   const actualizarPuntoActivo = useCallback(() => {
     const el = carruselRef.current;
-    const tarjetas = tarjetaRefs.current.filter(Boolean);
+    const tarjetas = tarjetaRefs.current.slice(0, totalPaginas).filter(Boolean);
     if (!el || tarjetas.length === 0) return;
 
     const maxScroll = el.scrollWidth - el.clientWidth;
     if (maxScroll > 0 && el.scrollLeft >= maxScroll - 8) {
-      setNoticiaActiva(tarjetas.length - 1);
+      setPaginaActiva(tarjetas.length - 1);
       return;
     }
 
@@ -73,8 +110,8 @@ export default function PortalInformativo() {
       }
     });
 
-    setNoticiaActiva(indiceMasCercano);
-  }, []);
+    setPaginaActiva(indiceMasCercano);
+  }, [totalPaginas]);
 
   // Animación suave con easeInOutCubic
   const animarScroll = useCallback(
@@ -109,8 +146,8 @@ export default function PortalInformativo() {
     [actualizarPuntoActivo]
   );
 
-  // Ir directamente a una noticia específica desde los puntos
-  const irANoticia = useCallback(
+  // Ir directamente a la ventana/posición de un punto
+  const irAPagina = useCallback(
     (indice) => {
       const el = carruselRef.current;
       const tarjeta = tarjetaRefs.current[indice];
@@ -118,47 +155,43 @@ export default function PortalInformativo() {
 
       const maxScroll = el.scrollWidth - el.clientWidth;
       const destino = Math.min(tarjeta.offsetLeft, Math.max(0, maxScroll));
-      setNoticiaActiva(indice);
+      setPaginaActiva(indice);
       animarScroll(el, destino, 750);
     },
     [animarScroll]
   );
 
-  // Avanza o retrocede; si está al final al avanzar, regresa al inicio (y viceversa)
+  // Avanza o retrocede por ventana; al llegar al final regresa al inicio
   const scrollCarrusel = useCallback(
     (direccion) => {
       const el = carruselRef.current;
       if (!el) return;
 
-      const anchoTarjeta = 340;
       const maxScroll = el.scrollWidth - el.clientWidth;
-
       if (maxScroll <= 0) return;
 
       if (direccion === "right") {
-        if (el.scrollLeft >= maxScroll - 12) {
-          setNoticiaActiva(0);
+        if (el.scrollLeft >= maxScroll - 12 || paginaActiva >= totalPaginas - 1) {
+          setPaginaActiva(0);
           animarScroll(el, 0, 900);
         } else {
-          const destino = Math.min(el.scrollLeft + anchoTarjeta, maxScroll);
-          animarScroll(el, destino, 750);
+          irAPagina(paginaActiva + 1);
         }
       } else {
-        if (el.scrollLeft <= 8) {
-          setNoticiaActiva(Math.max(0, noticias.length - 1));
+        if (el.scrollLeft <= 8 || paginaActiva <= 0) {
+          setPaginaActiva(totalPaginas - 1);
           animarScroll(el, maxScroll, 900);
         } else {
-          const destino = Math.max(el.scrollLeft - anchoTarjeta, 0);
-          animarScroll(el, destino, 750);
+          irAPagina(paginaActiva - 1);
         }
       }
     },
-    [animarScroll, noticias.length]
+    [animarScroll, irAPagina, paginaActiva, totalPaginas]
   );
 
   // Giro automático mientras no esté pausado ni el modal abierto
   useEffect(() => {
-    if (cargando || noticias.length <= 1 || pausado || noticiaSeleccionada) {
+    if (cargando || totalPaginas <= 1 || pausado || noticiaSeleccionada) {
       return;
     }
 
@@ -167,7 +200,7 @@ export default function PortalInformativo() {
     }, 4200);
 
     return () => clearInterval(timer);
-  }, [cargando, noticias.length, pausado, noticiaSeleccionada, scrollCarrusel]);
+  }, [cargando, totalPaginas, pausado, noticiaSeleccionada, scrollCarrusel]);
 
   const formatearFechaCorta = (fecha) => {
     if (!fecha) return "";
@@ -270,7 +303,7 @@ export default function PortalInformativo() {
             }}
           >
             {/* BOTÓN IZQUIERDA */}
-            {!cargando && noticias.length > 0 && (
+            {!cargando && totalPaginas > 1 && (
               <button
                 type="button"
                 className="carrusel-btn carrusel-btn-left"
@@ -496,7 +529,7 @@ export default function PortalInformativo() {
             </div>
 
             {/* BOTÓN DERECHA */}
-            {!cargando && noticias.length > 0 && (
+            {!cargando && totalPaginas > 1 && (
               <button
                 type="button"
                 className="carrusel-btn carrusel-btn-right"
@@ -508,25 +541,26 @@ export default function PortalInformativo() {
             )}
           </div>
 
-          {/* INDICADORES DE PUNTOS DEBAJO DE LAS NOTICIAS */}
-          {!cargando && noticias.length > 1 && (
+          {/* INDICADORES DE PUNTOS POR VENTANA VISIBLE */}
+          {!cargando && totalPaginas > 1 && (
             <div
               className="carrusel-dots"
               role="tablist"
-              aria-label="Indicador de noticias"
+              aria-label="Indicador de páginas de noticias"
               onMouseEnter={() => setPausado(true)}
               onMouseLeave={() => setPausado(false)}
             >
-              {noticias.map((item, idx) => {
-                const activo = idx === noticiaActiva;
+              {Array.from({ length: totalPaginas }, (_, idx) => {
+                const activo = idx === paginaActiva;
+                const rangoFin = Math.min(noticias.length, idx + tarjetasVisibles);
                 return (
                   <button
-                    key={item.id ?? idx}
+                    key={idx}
                     type="button"
                     role="tab"
                     aria-selected={activo}
-                    aria-label={`Ir a la noticia ${idx + 1}: ${item.titulo}`}
-                    onClick={() => irANoticia(idx)}
+                    aria-label={`Ver noticias ${idx + 1} a ${rangoFin}`}
+                    onClick={() => irAPagina(idx)}
                     className={`carrusel-dot ${activo ? "is-active" : ""}`}
                   />
                 );
