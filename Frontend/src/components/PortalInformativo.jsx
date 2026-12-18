@@ -14,6 +14,7 @@ export default function PortalInformativo() {
   const carruselRef = useRef(null);
   const tarjetaRefs = useRef([]);
   const scrollAnimRef = useRef(null);
+  const animandoRef = useRef(false);
 
   useEffect(() => {
     fetch(`${API_URL}noticias/`)
@@ -30,43 +31,34 @@ export default function PortalInformativo() {
       });
   }, []);
 
-  // Calcula cuántas tarjetas caben realmente en el ancho visible del carrusel
   const recalcularVisibles = useCallback(() => {
-    const el = carruselRef.current;
-    const primeraTarjeta = tarjetaRefs.current[0];
-    if (!el || !primeraTarjeta) return;
-
-    const anchoTarjeta = primeraTarjeta.offsetWidth || 320;
-    const gap = window.innerWidth <= 768 ? 14 : 20;
-    const calculadas = Math.max(
-      1,
-      Math.round((el.clientWidth + gap) / (anchoTarjeta + gap))
-    );
-
-    setTarjetasVisibles(Math.min(calculadas, Math.max(1, noticias.length)));
-  }, [noticias.length]);
+    const ancho = window.innerWidth;
+    if (ancho <= 640) {
+      setTarjetasVisibles(1);
+    } else if (ancho <= 960) {
+      setTarjetasVisibles(2);
+    } else {
+      setTarjetasVisibles(3);
+    }
+  }, []);
 
   useEffect(() => {
-    if (cargando || noticias.length === 0) return;
-
     recalcularVisibles();
-    const el = carruselRef.current;
-    if (!el || typeof ResizeObserver === "undefined") {
-      window.addEventListener("resize", recalcularVisibles);
-      return () => window.removeEventListener("resize", recalcularVisibles);
-    }
-
-    const observer = new ResizeObserver(recalcularVisibles);
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [cargando, noticias.length, recalcularVisibles]);
+    window.addEventListener("resize", recalcularVisibles);
+    return () => window.removeEventListener("resize", recalcularVisibles);
+  }, [recalcularVisibles]);
 
   const totalPaginas =
     noticias.length <= tarjetasVisibles
       ? 1
       : noticias.length - tarjetasVisibles + 1;
 
-  // Permitir cerrar el modal con la tecla Escape
+  useEffect(() => {
+    if (paginaActiva >= totalPaginas) {
+      setPaginaActiva(0);
+    }
+  }, [totalPaginas, paginaActiva]);
+
   useEffect(() => {
     if (!noticiaSeleccionada) return;
     const handleKeyDown = (e) => {
@@ -78,7 +70,6 @@ export default function PortalInformativo() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [noticiaSeleccionada]);
 
-  // Limpiar animación si el componente se desmonta
   useEffect(() => {
     return () => {
       if (scrollAnimRef.current) {
@@ -87,14 +78,22 @@ export default function PortalInformativo() {
     };
   }, []);
 
-  // Sincroniza el punto activo con la ventana visible actual
+  const obtenerDestinoTarjeta = useCallback((el, tarjeta) => {
+    const estilos = window.getComputedStyle(el);
+    const paddingLeft = parseFloat(estilos.paddingLeft) || 0;
+    const rawDestino = tarjeta.offsetLeft - el.offsetLeft - paddingLeft;
+    const maxScroll = Math.max(0, el.scrollWidth - el.clientWidth);
+    return Math.min(Math.max(0, rawDestino), maxScroll);
+  }, []);
+
   const actualizarPuntoActivo = useCallback(() => {
+    if (animandoRef.current) return;
     const el = carruselRef.current;
     const tarjetas = tarjetaRefs.current.slice(0, totalPaginas).filter(Boolean);
     if (!el || tarjetas.length === 0) return;
 
     const maxScroll = el.scrollWidth - el.clientWidth;
-    if (maxScroll > 0 && el.scrollLeft >= maxScroll - 8) {
+    if (maxScroll > 0 && el.scrollLeft >= maxScroll - 6) {
       setPaginaActiva(tarjetas.length - 1);
       return;
     }
@@ -103,7 +102,8 @@ export default function PortalInformativo() {
     let menorDistancia = Infinity;
 
     tarjetas.forEach((tarjeta, idx) => {
-      const distancia = Math.abs(tarjeta.offsetLeft - el.scrollLeft);
+      const destino = obtenerDestinoTarjeta(el, tarjeta);
+      const distancia = Math.abs(destino - el.scrollLeft);
       if (distancia < menorDistancia) {
         menorDistancia = distancia;
         indiceMasCercano = idx;
@@ -111,57 +111,55 @@ export default function PortalInformativo() {
     });
 
     setPaginaActiva(indiceMasCercano);
-  }, [totalPaginas]);
+  }, [obtenerDestinoTarjeta, totalPaginas]);
 
-  // Animación suave con easeInOutCubic
-  const animarScroll = useCallback(
-    (el, destino, duracion = 750) => {
-      if (scrollAnimRef.current) {
-        cancelAnimationFrame(scrollAnimRef.current);
+  const animarScroll = useCallback((el, destino, duracion = 750, onDone) => {
+    if (scrollAnimRef.current) {
+      cancelAnimationFrame(scrollAnimRef.current);
+    }
+
+    const inicio = el.scrollLeft;
+    const cambio = destino - inicio;
+    if (Math.abs(cambio) < 1) {
+      onDone?.();
+      return;
+    }
+
+    animandoRef.current = true;
+    const startTime = performance.now();
+    const easeInOutCubic = (t) =>
+      t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+
+    const paso = (now) => {
+      const elapsed = now - startTime;
+      const progreso = Math.min(elapsed / duracion, 1);
+      el.scrollLeft = inicio + cambio * easeInOutCubic(progreso);
+
+      if (progreso < 1) {
+        scrollAnimRef.current = requestAnimationFrame(paso);
+      } else {
+        scrollAnimRef.current = null;
+        animandoRef.current = false;
+        onDone?.();
       }
+    };
 
-      const inicio = el.scrollLeft;
-      const cambio = destino - inicio;
-      if (Math.abs(cambio) < 1) return;
+    scrollAnimRef.current = requestAnimationFrame(paso);
+  }, []);
 
-      const startTime = performance.now();
-      const easeInOutCubic = (t) =>
-        t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-
-      const paso = (now) => {
-        const elapsed = now - startTime;
-        const progreso = Math.min(elapsed / duracion, 1);
-        el.scrollLeft = inicio + cambio * easeInOutCubic(progreso);
-
-        if (progreso < 1) {
-          scrollAnimRef.current = requestAnimationFrame(paso);
-        } else {
-          scrollAnimRef.current = null;
-          actualizarPuntoActivo();
-        }
-      };
-
-      scrollAnimRef.current = requestAnimationFrame(paso);
-    },
-    [actualizarPuntoActivo]
-  );
-
-  // Ir directamente a la ventana/posición de un punto
   const irAPagina = useCallback(
     (indice) => {
       const el = carruselRef.current;
       const tarjeta = tarjetaRefs.current[indice];
       if (!el || !tarjeta) return;
 
-      const maxScroll = el.scrollWidth - el.clientWidth;
-      const destino = Math.min(tarjeta.offsetLeft, Math.max(0, maxScroll));
+      const destino = obtenerDestinoTarjeta(el, tarjeta);
       setPaginaActiva(indice);
       animarScroll(el, destino, 750);
     },
-    [animarScroll]
+    [animarScroll, obtenerDestinoTarjeta]
   );
 
-  // Avanza o retrocede por ventana; al llegar al final regresa al inicio
   const scrollCarrusel = useCallback(
     (direccion) => {
       const el = carruselRef.current;
@@ -171,25 +169,28 @@ export default function PortalInformativo() {
       if (maxScroll <= 0) return;
 
       if (direccion === "right") {
-        if (el.scrollLeft >= maxScroll - 12 || paginaActiva >= totalPaginas - 1) {
+        if (paginaActiva >= totalPaginas - 1) {
           setPaginaActiva(0);
           animarScroll(el, 0, 900);
         } else {
           irAPagina(paginaActiva + 1);
         }
       } else {
-        if (el.scrollLeft <= 8 || paginaActiva <= 0) {
+        if (paginaActiva <= 0) {
+          const ultimaTarjeta = tarjetaRefs.current[totalPaginas - 1];
+          const destinoFinal = ultimaTarjeta
+            ? obtenerDestinoTarjeta(el, ultimaTarjeta)
+            : maxScroll;
           setPaginaActiva(totalPaginas - 1);
-          animarScroll(el, maxScroll, 900);
+          animarScroll(el, destinoFinal, 900);
         } else {
           irAPagina(paginaActiva - 1);
         }
       }
     },
-    [animarScroll, irAPagina, paginaActiva, totalPaginas]
+    [animarScroll, irAPagina, obtenerDestinoTarjeta, paginaActiva, totalPaginas]
   );
 
-  // Giro automático mientras no esté pausado ni el modal abierto
   useEffect(() => {
     if (cargando || totalPaginas <= 1 || pausado || noticiaSeleccionada) {
       return;
@@ -242,7 +243,6 @@ export default function PortalInformativo() {
             boxSizing: "border-box",
           }}
         >
-          {/* Encabezado de sección */}
           <div style={{ textAlign: "center", marginBottom: "38px" }}>
             <span
               style={{
@@ -302,7 +302,6 @@ export default function PortalInformativo() {
               width: "100%",
             }}
           >
-            {/* BOTÓN IZQUIERDA */}
             {!cargando && totalPaginas > 1 && (
               <button
                 type="button"
@@ -314,23 +313,10 @@ export default function PortalInformativo() {
               </button>
             )}
 
-            {/* CONTENEDOR DE NOTICIAS */}
             <div
               ref={carruselRef}
               onScroll={actualizarPuntoActivo}
               className="carrusel-noticias-container"
-              style={{
-                display: "flex",
-                gap: "20px",
-                overflowX: "auto",
-                padding: "16px 8px 22px",
-                width: "100%",
-                maxWidth: "1024px",
-                margin: "0 auto",
-                scrollbarWidth: "none",
-                msOverflowStyle: "none",
-                boxSizing: "border-box",
-              }}
             >
               {cargando ? (
                 [1, 2, 3].map((n) => (
@@ -368,23 +354,7 @@ export default function PortalInformativo() {
                     }}
                     className="tarjeta-noticia"
                     onClick={() => setNoticiaSeleccionada(item)}
-                    style={{
-                      minWidth: "290px",
-                      maxWidth: "320px",
-                      width: "100%",
-                      background: "#ffffff",
-                      borderRadius: "16px",
-                      border: "1px solid #e2e8f0",
-                      boxShadow: "0 8px 22px rgba(15, 23, 42, 0.05)",
-                      display: "flex",
-                      flexDirection: "column",
-                      overflow: "hidden",
-                      cursor: "pointer",
-                      flexShrink: 0,
-                      boxSizing: "border-box",
-                    }}
                   >
-                    {/* Imagen con insignia de fecha */}
                     <div
                       style={{
                         position: "relative",
@@ -443,7 +413,6 @@ export default function PortalInformativo() {
                       </span>
                     </div>
 
-                    {/* Contenido de la tarjeta */}
                     <div
                       style={{
                         padding: "18px",
@@ -528,7 +497,6 @@ export default function PortalInformativo() {
               )}
             </div>
 
-            {/* BOTÓN DERECHA */}
             {!cargando && totalPaginas > 1 && (
               <button
                 type="button"
@@ -541,7 +509,6 @@ export default function PortalInformativo() {
             )}
           </div>
 
-          {/* INDICADORES DE PUNTOS POR VENTANA VISIBLE */}
           {!cargando && totalPaginas > 1 && (
             <div
               className="carrusel-dots"
@@ -570,7 +537,6 @@ export default function PortalInformativo() {
         </div>
       </section>
 
-      {/* --- MODAL PARA VER NOTICIA COMPLETA --- */}
       {noticiaSeleccionada && (
         <div
           onClick={() => setNoticiaSeleccionada(null)}
@@ -744,8 +710,50 @@ export default function PortalInformativo() {
       )}
 
       <style>{`
+        .carrusel-noticias-container {
+          --gap: 20px;
+          --visibles: 3;
+          display: flex;
+          gap: var(--gap);
+          overflow-x: auto;
+          padding: 16px 6px 22px;
+          width: 100%;
+          max-width: 1040px;
+          margin: 0 auto;
+          scrollbar-width: none;
+          -ms-overflow-style: none;
+          box-sizing: border-box;
+        }
         .carrusel-noticias-container::-webkit-scrollbar {
           display: none;
+        }
+        .tarjeta-noticia {
+          flex: 0 0 calc((100% - (var(--visibles) - 1) * var(--gap)) / var(--visibles));
+          max-width: calc((100% - (var(--visibles) - 1) * var(--gap)) / var(--visibles));
+          background: #ffffff;
+          border-radius: 16px;
+          border: 1px solid #e2e8f0;
+          box-shadow: 0 8px 22px rgba(15, 23, 42, 0.05);
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+          cursor: pointer;
+          box-sizing: border-box;
+          transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+        }
+        .tarjeta-noticia:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 16px 32px rgba(15, 23, 42, 0.11);
+          border-color: #bbf7d0;
+        }
+        .tarjeta-noticia-img {
+          transition: transform 0.35s ease;
+        }
+        .tarjeta-noticia:hover .tarjeta-noticia-img {
+          transform: scale(1.04);
+        }
+        .tarjeta-noticia:hover .leer-mas-link {
+          color: #0d4a2f;
         }
         .carrusel-btn {
           position: absolute;
@@ -800,33 +808,12 @@ export default function PortalInformativo() {
           width: 26px;
           background-color: #16a34a;
         }
-        .tarjeta-noticia {
-          transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
-        }
-        .tarjeta-noticia:hover {
-          transform: translateY(-5px);
-          box-shadow: 0 16px 32px rgba(15, 23, 42, 0.11) !important;
-          border-color: #bbf7d0 !important;
-        }
-        .tarjeta-noticia-img {
-          transition: transform 0.35s ease;
-        }
-        .tarjeta-noticia:hover .tarjeta-noticia-img {
-          transform: scale(1.04);
-        }
-        .tarjeta-noticia:hover .leer-mas-link {
-          color: #0d4a2f;
-        }
-
         .skeleton-card {
-          min-width: 290px;
-          max-width: 320px;
-          width: 100%;
+          flex: 0 0 calc((100% - (var(--visibles) - 1) * var(--gap)) / var(--visibles));
           background: #fff;
           border-radius: 16px;
           border: 1px solid #e2e8f0;
           overflow: hidden;
-          flex-shrink: 0;
         }
         .skeleton-img {
           height: 176px;
@@ -856,18 +843,19 @@ export default function PortalInformativo() {
           100% { background-position: -200% 0; }
         }
 
-        @media (max-width: 768px) {
-          .carrusel-btn {
-            display: none !important;
-          }
+        @media (max-width: 960px) {
           .carrusel-noticias-container {
-            padding: 10px 4px 16px !important;
-            gap: 14px !important;
+            --visibles: 2;
           }
-          .tarjeta-noticia,
-          .skeleton-card {
-            min-width: 268px !important;
-            max-width: 285px !important;
+        }
+        @media (max-width: 640px) {
+          .carrusel-noticias-container {
+            --visibles: 1;
+            --gap: 14px;
+            padding: 10px 4px 16px;
+          }
+          .carrusel-btn {
+            display: none;
           }
         }
       `}</style>
