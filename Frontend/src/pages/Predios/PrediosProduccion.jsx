@@ -47,7 +47,7 @@ export default function PrediosPage() {
       />
 
       {/* Footer */}
-      <Footer logo={logo} agrova={agrova} escudo={escudo} NAV_ITEMS={NAV_ITEMS} />
+      <Footer agrova={agrova} logo={logo} escudo={escudo} NAV_ITEMS={NAV_ITEMS} />
 
     </div>
   );
