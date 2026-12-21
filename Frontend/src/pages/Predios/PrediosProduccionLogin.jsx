@@ -1,3 +1,4 @@
+import agrova from "../../assets/logo_agrova.png";
 import logo from "../../assets/gobierno.jpg";
 import escudo from "../../assets/logo2.jpg";
 import { useNavigate } from "react-router-dom";
@@ -203,6 +204,20 @@ export default function LoginPrediosPage() {
         .btn-login:disabled { opacity: 0.7; cursor: not-allowed; }
         .nav-btn-primary:hover { background: #0d4a2f !important; transform: translateY(-1px); }
 
+        .login-nav-logo {
+          object-fit: contain;
+          display: block;
+        }
+        .login-nav-logo-agrova {
+          height: 36px;
+        }
+        .login-nav-logo-gov {
+          height: 38px;
+        }
+        .login-nav-logo-shield {
+          height: 30px;
+        }
+
         .login-main-container {
           flex: 1;
           display: flex;
@@ -271,19 +286,38 @@ export default function LoginPrediosPage() {
             display: none !important;
           }
         }
+
+        @media (max-width: 768px) {
+          .login-navbar {
+            padding: 0 12px !important;
+          }
+          .login-logos {
+            gap: 8px !important;
+          }
+          .login-nav-logo-agrova {
+            height: 31px;
+          }
+          .login-nav-logo-gov {
+            height: 33px;
+          }
+          .login-nav-logo-shield {
+            height: 27px;
+          }
+        }
       `}</style>
 
       {/* ── NAVBAR FIJO ── */}
-      <nav style={{
+      <nav className="login-navbar" style={{
         display: "flex", alignItems: "center", justifyContent: "space-between",
         padding: "0 24px", height: "68px", backgroundColor: "#fff",
         boxShadow: "0 2px 12px rgba(0,0,0,0.08)", position: "fixed", top: 0, left: 0, width: "100%", zIndex: 100,
         boxSizing: "border-box",
       }}>
-        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", cursor: "pointer" }} onClick={() => navigate("/")}>
-            <img src={logo} alt="Gobierno Bolivariano de Venezuela" style={{ height: 38 }} />
-            <img src={escudo} alt="Logo MPPAT" style={{ height: 30 }} />
+        <div style={{ display: "flex", alignItems: "center", gap: "12px", minWidth: 0 }}>
+          <div className="login-logos" style={{ display: "flex", alignItems: "center", gap: "10px", cursor: "pointer" }} onClick={() => navigate("/")}>
+            <img src={agrova} alt="Logo Agrova" className="login-nav-logo login-nav-logo-agrova" />
+            <img src={logo} alt="Gobierno Bolivariano de Venezuela" className="login-nav-logo login-nav-logo-gov" />
+            <img src={escudo} alt="Logo MPPAT" className="login-nav-logo login-nav-logo-shield" />
           </div>
           <span className="texto-institucional" style={{
             fontSize: "12px", color: "#888", fontStyle: "italic",
@@ -298,7 +332,7 @@ export default function LoginPrediosPage() {
           background: "none", border: "1.5px solid #ccc", color: "#666",
           padding: "8px 16px", borderRadius: "6px", cursor: "pointer",
           fontWeight: 500, fontSize: "13px", fontFamily: "'Poppins', sans-serif",
-          whiteSpace: "nowrap"
+          whiteSpace: "nowrap", flexShrink: 0
         }}>
           ← 
         </button>
@@ -517,7 +551,7 @@ export default function LoginPrediosPage() {
               marginTop: "24px", textAlign: "center",
               fontSize: "11px", color: "#ccc", lineHeight: 1.6
             }}>
-              Sistema Digital Agropecuario · Estado Barinas<br />
+              Sistema Digital Agropecuario ·AGROVA<br />
               © 2026 MPPAT · Solo personal autorizado
             </p>
           </div>
