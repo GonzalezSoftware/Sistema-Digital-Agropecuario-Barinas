@@ -1,3 +1,4 @@
+import agrova from "../../assets/logo_agrova.png";
 import logo from "../../assets/gobierno.jpg";
 import escudo from "../../assets/logo2.jpg";
 import { useNavigate } from "react-router-dom";
@@ -513,6 +514,19 @@ export default function AdminConfigPage() {
           box-shadow: 0 6px 20px rgba(19,100,66,0.35) !important;
         }
         .btn-login:disabled { opacity: 0.7; cursor: not-allowed; }
+        .admin-nav-logo {
+          object-fit: contain;
+          display: block;
+        }
+        .admin-nav-logo-agrova {
+          height: 36px;
+        }
+        .admin-nav-logo-gov {
+          height: 38px;
+        }
+        .admin-nav-logo-shield {
+          height: 30px;
+        }
         .admin-main-container { flex: 1; display: flex; }
         .admin-panel-izq {
           width: 50%; position: relative; overflow: hidden;
@@ -527,18 +541,36 @@ export default function AdminConfigPage() {
           .admin-panel-izq, .admin-panel-der { width: 100% !important; padding: 40px 20px !important; }
           .texto-institucional { display: none !important; }
         }
+        @media (max-width: 768px) {
+          .admin-navbar {
+            padding: 0 12px !important;
+          }
+          .admin-logos {
+            gap: 8px !important;
+          }
+          .admin-nav-logo-agrova {
+            height: 31px;
+          }
+          .admin-nav-logo-gov {
+            height: 33px;
+          }
+          .admin-nav-logo-shield {
+            height: 27px;
+          }
+        }
       `}</style>
 
       {/* ── NAVBAR ── */}
-      <nav style={{
+      <nav className="admin-navbar" style={{
         display: "flex", alignItems: "center", justifyContent: "space-between",
         padding: "0 24px", height: "68px", backgroundColor: "#fff",
         boxShadow: "0 2px 12px rgba(0,0,0,0.08)", position: "sticky", top: 0, zIndex: 100, flexShrink: 0,
       }}>
-        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
-          <div style={{ display: "flex", alignItems: "center", gap: "10px", cursor: "pointer" }} onClick={() => navigate("/")}>
-            <img src={logo} alt="Gobierno Bolivariano de Venezuela" style={{ height: 38 }} />
-            <img src={escudo} alt="Logo MPPAT" style={{ height: 30 }} />
+        <div style={{ display: "flex", alignItems: "center", gap: "12px", minWidth: 0 }}>
+          <div className="admin-logos" style={{ display: "flex", alignItems: "center", gap: "10px", cursor: "pointer" }} onClick={() => navigate("/")}>
+            <img src={agrova} alt="Logo Agrova" className="admin-nav-logo admin-nav-logo-agrova" />
+            <img src={logo} alt="Gobierno Bolivariano de Venezuela" className="admin-nav-logo admin-nav-logo-gov" />
+            <img src={escudo} alt="Logo MPPAT" className="admin-nav-logo admin-nav-logo-shield" />
           </div>
           <span className="texto-institucional" style={{
             fontSize: "12px", color: "#888", fontStyle: "italic",
@@ -552,7 +584,7 @@ export default function AdminConfigPage() {
         <button onClick={() => navigate("/predios/login")} style={{
           background: "none", border: "1.5px solid #ccc", color: "#666",
           padding: "8px 16px", borderRadius: "6px", cursor: "pointer",
-          fontWeight: 500, fontSize: "13px", fontFamily: "'Poppins', sans-serif", whiteSpace: "nowrap"
+          fontWeight: 500, fontSize: "13px", fontFamily: "'Poppins', sans-serif", whiteSpace: "nowrap", flexShrink: 0
         }}>
           ← 
         </button>
@@ -730,38 +762,17 @@ export default function AdminConfigPage() {
                     )}
                   </button>
                 </div>
-
-                {/* Requisitos de seguridad visuales en tiempo real (Solo para el Registro) */}
-                {!adminRegistrado && (
-                  <div style={{ background: "#f8fafc", padding: "10px 12px", borderRadius: "8px", border: "1px solid #e2e8f0", fontSize: "11.5px", marginTop: "8px" }}>
-                    <span style={{ fontWeight: 600, color: "#475569", display: "block", marginBottom: "4px" }}>Requisitos de seguridad:</span>
-                    <div style={{ color: valLength ? "#059669" : "#dc2626", marginBottom: "2px" }}>
-                      {valLength ? "✔" : "❌"} De 6 a 25 caracteres
-                    </div>
-                    <div style={{ color: valLetter ? "#059669" : "#dc2626", marginBottom: "2px" }}>
-                      {valLetter ? "✔" : "❌"} Al menos una letra
-                    </div>
-                    <div style={{ color: valUpper ? "#059669" : "#dc2626", marginBottom: "2px" }}>
-                      {valUpper ? "✔" : "❌"} Al menos una letra mayúscula
-                    </div>
-                    <div style={{ color: valNumber ? "#059669" : "#dc2626", marginBottom: "2px" }}>
-                      {valNumber ? "✔" : "❌"} Al menos un número
-                    </div>
-                    <div style={{ color: valSymbol ? "#059669" : "#dc2626" }}>
-                      {valSymbol ? "✔" : "❌"} Al menos un carácter especial (!@#$%^&*)
-                    </div>
-                  </div>
-                )}
               </div>
 
               {adminRegistrado && (
-                <div style={{ textAlign: "right", marginBottom: "20px" }}>
+                <div style={{ textAlign: "right", marginBottom: "16px" }}>
                   <button
                     type="button"
                     onClick={handleOlvidoPassword}
                     style={{
-                      background: "none", border: "none", color: "#136442", fontSize: "12.5px",
-                      fontWeight: 600, cursor: "pointer", padding: 0, fontFamily: "'Poppins', sans-serif"
+                      background: "none", border: "none", color: "#136442",
+                      fontSize: "12.5px", fontWeight: 600, cursor: "pointer",
+                      fontFamily: "'Poppins', sans-serif", padding: 0
                     }}
                   >
                     ¿Olvidaste tu contraseña?
@@ -771,33 +782,31 @@ export default function AdminConfigPage() {
 
               {error && (
                 <div style={{
-                  background: "#fff5f5", border: "1px solid #fecaca", borderRadius: "8px",
-                  padding: "10px 14px", marginBottom: "16px", fontSize: "13px", color: "#dc2626", boxSizing: "border-box"
+                  background: "#fff5f5", border: "1px solid #fecaca",
+                  borderRadius: "8px", padding: "10px 14px",
+                  marginBottom: "16px", display: "flex", alignItems: "center", gap: "8px",
                 }}>
-                  {error}
+                  <span style={{ fontSize: "13px", color: "#dc2626" }}>{error}</span>
                 </div>
               )}
 
               <button
                 type="submit"
                 className="btn-login"
-                disabled={cargando || (!adminRegistrado && !contraseñaValidaRegistro)}
+                disabled={cargando}
                 style={{
-                  width: "100%", padding: "12px", background: "#136442", color: "#fff", border: "none",
-                  borderRadius: "10px", fontSize: "14px", fontWeight: 600, fontFamily: "'Poppins', sans-serif",
-                  cursor: (cargando || (!adminRegistrado && !contraseñaValidaRegistro)) ? "not-allowed" : "pointer",
-                  display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", boxSizing: "border-box",
-                  opacity: (cargando || (!adminRegistrado && !contraseñaValidaRegistro)) ? 0.6 : 1
+                  width: "100%", padding: "12px",
+                  background: "#136442", color: "#fff", border: "none",
+                  borderRadius: "10px", fontSize: "14px", fontWeight: 600,
+                  fontFamily: "'Poppins', sans-serif", cursor: "pointer",
+                  transition: "all 0.2s", display: "flex",
+                  alignItems: "center", justifyContent: "center", gap: "8px",
+                  boxSizing: "border-box"
                 }}
               >
-                {!adminRegistrado ? "Registrar en Base de Datos" : "Aceptar"}
+                {cargando ? "Procesando..." : (!adminRegistrado ? "Registrar Administrador" : "Ingresar")}
               </button>
             </form>
-
-            <p style={{ marginTop: "24px", textAlign: "center", fontSize: "11px", color: "#ccc", lineHeight: 1.6 }}>
-              Sistema Digital Agropecuario · Estado Barinas<br />
-              © 2026 MPPAT · Solo personal autorizado
-            </p>
           </div>
         </div>
       </div>
