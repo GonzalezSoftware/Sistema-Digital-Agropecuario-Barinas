@@ -36,8 +36,13 @@ export default function LoginPrediosPage() {
           icon: "success",
           html: `
             <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:2px 4px;font-family:'Poppins',sans-serif;">
-              <img src="${agrova}" alt="AGROVA" style="height:44px;max-width:170px;object-fit:contain;display:block;margin-bottom:2px;" />
-              <h3 style="margin:0;font-size:21px;font-weight:700;color:#082e1e;letter-spacing:-0.01em;">
+              <img src="${agrova}" alt="AGROVA" style="height:48px;max-width:190px;object-fit:contain;display:block;margin-bottom:4px;" />
+              <div class="agrova-inline-check" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              </div>
+              <h3 style="margin:2px 0 0;font-size:21px;font-weight:700;color:#082e1e;letter-spacing:-0.01em;">
                 ¡Acceso Autorizado!
               </h3>
               <p style="margin:0;font-size:13.5px;line-height:1.6;color:#475569;max-width:300px;">
@@ -58,12 +63,32 @@ export default function LoginPrediosPage() {
             timerProgressBar: "agrova-swal-progress",
           },
           didOpen: (popup) => {
+            const nativeIcon = popup.querySelector(".swal2-icon");
+            if (nativeIcon) nativeIcon.style.display = "none";
+
             const style = document.createElement("style");
             style.textContent = `
               .agrova-swal-popup {
                 border-radius: 20px !important;
                 border: 1px solid #d1fae5 !important;
                 box-shadow: 0 24px 60px rgba(8, 46, 30, 0.22) !important;
+              }
+              .agrova-inline-check {
+                width: 56px;
+                height: 56px;
+                border-radius: 50%;
+                border: 3px solid #bbf7d0;
+                background: #f0fdf4;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin: 2px 0 4px;
+                animation: agrovaPopIn 0.32s ease;
+              }
+              @keyframes agrovaPopIn {
+                0% { transform: scale(0.65); opacity: 0; }
+                75% { transform: scale(1.08); opacity: 1; }
+                100% { transform: scale(1); opacity: 1; }
               }
               .agrova-swal-btn {
                 border-radius: 10px !important;
