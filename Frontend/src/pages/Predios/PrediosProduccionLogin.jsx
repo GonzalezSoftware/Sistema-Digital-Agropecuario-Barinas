@@ -35,13 +35,13 @@ export default function LoginPrediosPage() {
         await Swal.fire({
           icon: "success",
           html: `
-            <div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:2px 4px;font-family:'Poppins',sans-serif;">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:4px 6px;font-family:'Poppins',sans-serif;position:relative;z-index:2;">
               <img src="${agrova}" alt="AGROVA" style="height:48px;max-width:190px;object-fit:contain;display:block;margin-bottom:2px;" />
               <div class="agrova-swal-icon-slot"></div>
-              <h3 style="margin:2px 0 0;font-size:21px;font-weight:700;color:#082e1e;letter-spacing:-0.01em;">
+              <h3 style="margin:4px 0 0;font-size:21px;font-weight:700;color:#082e1e;letter-spacing:-0.01em;position:relative;z-index:3;background:#ffffff;padding:0 6px;">
                 ¡Acceso Autorizado!
               </h3>
-              <p style="margin:0;font-size:13.5px;line-height:1.6;color:#475569;max-width:300px;">
+              <p style="margin:0;font-size:13.5px;line-height:1.6;color:#475569;max-width:300px;position:relative;z-index:3;">
                 Ingresando al panel de administrador secreto.
               </p>
             </div>
@@ -62,33 +62,47 @@ export default function LoginPrediosPage() {
             const nativeIcon = popup.querySelector(".swal2-icon");
             const slot = popup.querySelector(".agrova-swal-icon-slot");
             if (nativeIcon && slot) {
-              slot.appendChild(nativeIcon);
+              slot.replaceChildren(nativeIcon);
             }
 
-            const style = document.createElement("style");
-            style.textContent = `
-              .agrova-swal-popup {
-                border-radius: 20px !important;
-                border: 1px solid #d1fae5 !important;
-                box-shadow: 0 24px 60px rgba(8, 46, 30, 0.22) !important;
-              }
-              .agrova-swal-icon-slot .swal2-icon {
-                margin: 2px auto 6px !important;
-              }
-              .agrova-swal-btn {
-                border-radius: 10px !important;
-                padding: 10px 24px !important;
-                font-family: 'Poppins', sans-serif !important;
-                font-weight: 600 !important;
-                font-size: 13.5px !important;
-                box-shadow: 0 8px 20px rgba(19, 100, 66, 0.28) !important;
-              }
-              .agrova-swal-progress {
-                background: linear-gradient(90deg, #082e1e 0%, #136442 55%, #589e38 100%) !important;
-                height: 4px !important;
-              }
-            `;
-            popup.appendChild(style);
+            if (!popup.querySelector("#agrova-swal-styles")) {
+              const style = document.createElement("style");
+              style.id = "agrova-swal-styles";
+              style.textContent = `
+                .agrova-swal-popup {
+                  border-radius: 20px !important;
+                  border: 1px solid #d1fae5 !important;
+                  box-shadow: 0 24px 60px rgba(8, 46, 30, 0.22) !important;
+                  overflow: visible !important;
+                }
+                .agrova-swal-icon-slot {
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  min-height: 92px;
+                  width: 100%;
+                  position: relative;
+                  z-index: 1;
+                }
+                .agrova-swal-icon-slot .swal2-icon {
+                  margin: 4px auto 8px !important;
+                  position: relative !important;
+                }
+                .agrova-swal-btn {
+                  border-radius: 10px !important;
+                  padding: 10px 24px !important;
+                  font-family: 'Poppins', sans-serif !important;
+                  font-weight: 600 !important;
+                  font-size: 13.5px !important;
+                  box-shadow: 0 8px 20px rgba(19, 100, 66, 0.28) !important;
+                }
+                .agrova-swal-progress {
+                  background: linear-gradient(90deg, #082e1e 0%, #136442 55%, #589e38 100%) !important;
+                  height: 4px !important;
+                }
+              `;
+              popup.appendChild(style);
+            }
           },
         });
 
