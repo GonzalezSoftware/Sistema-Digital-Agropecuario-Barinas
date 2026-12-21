@@ -33,12 +33,58 @@ export default function LoginPrediosPage() {
         setCargando(false);
 
         await Swal.fire({
-          icon: "success",
-          title: "¡Acceso Autorizado!",
-          text: "Ingresando al panel de administrador secreto.",
+          html: `
+            <div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px 4px 2px;font-family:'Poppins',sans-serif;">
+              <div style="width:76px;height:76px;border-radius:18px;background:linear-gradient(135deg,#f0fdf4 0%,#dcfce7 100%);border:1.5px solid #bbf7d0;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(19,100,66,0.14);">
+                <img src="${agrova}" alt="AGROVA" style="width:58px;height:58px;object-fit:contain;display:block;" />
+              </div>
+              <span style="display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:#136442;background:#ecfdf5;border:1px solid #a7f3d0;padding:4px 12px;border-radius:999px;">
+                <span style="width:6px;height:6px;border-radius:50%;background:#16a34a;"></span>
+                AGROVA · Acceso Maestro
+              </span>
+              <h3 style="margin:2px 0 0;font-size:21px;font-weight:700;color:#082e1e;letter-spacing:-0.01em;">
+                ¡Acceso Autorizado!
+              </h3>
+              <p style="margin:0;font-size:13.5px;line-height:1.6;color:#475569;max-width:300px;">
+                Ingresando al panel de administrador secreto.
+              </p>
+            </div>
+          `,
+          showConfirmButton: true,
+          confirmButtonText: "Entrar ahora",
           confirmButtonColor: "#136442",
           timer: 2500,
-          timerProgressBar: true
+          timerProgressBar: true,
+          background: "#ffffff",
+          padding: "22px 20px 20px",
+          customClass: {
+            popup: "agrova-swal-popup",
+            confirmButton: "agrova-swal-btn",
+            timerProgressBar: "agrova-swal-progress",
+          },
+          didOpen: (popup) => {
+            const style = document.createElement("style");
+            style.textContent = `
+              .agrova-swal-popup {
+                border-radius: 20px !important;
+                border: 1px solid #d1fae5 !important;
+                box-shadow: 0 24px 60px rgba(8, 46, 30, 0.22) !important;
+              }
+              .agrova-swal-btn {
+                border-radius: 10px !important;
+                padding: 10px 24px !important;
+                font-family: 'Poppins', sans-serif !important;
+                font-weight: 600 !important;
+                font-size: 13.5px !important;
+                box-shadow: 0 8px 20px rgba(19, 100, 66, 0.28) !important;
+              }
+              .agrova-swal-progress {
+                background: linear-gradient(90deg, #082e1e 0%, #136442 55%, #589e38 100%) !important;
+                height: 4px !important;
+              }
+            `;
+            popup.appendChild(style);
+          },
         });
 
         navigate("/predios/admin-secreto");
