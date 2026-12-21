@@ -33,16 +33,11 @@ export default function LoginPrediosPage() {
         setCargando(false);
 
         await Swal.fire({
+          icon: "success",
           html: `
-            <div style="display:flex;flex-direction:column;align-items:center;gap:12px;padding:6px 4px 2px;font-family:'Poppins',sans-serif;">
-              <div style="width:76px;height:76px;border-radius:18px;background:linear-gradient(135deg,#f0fdf4 0%,#dcfce7 100%);border:1.5px solid #bbf7d0;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(19,100,66,0.14);">
-                <img src="${agrova}" alt="AGROVA" style="width:58px;height:58px;object-fit:contain;display:block;" />
-              </div>
-              <span style="display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:#136442;background:#ecfdf5;border:1px solid #a7f3d0;padding:4px 12px;border-radius:999px;">
-                <span style="width:6px;height:6px;border-radius:50%;background:#16a34a;"></span>
-                AGROVA · Acceso Maestro
-              </span>
-              <h3 style="margin:2px 0 0;font-size:21px;font-weight:700;color:#082e1e;letter-spacing:-0.01em;">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:10px;padding:2px 4px;font-family:'Poppins',sans-serif;">
+              <img src="${agrova}" alt="AGROVA" style="height:44px;max-width:170px;object-fit:contain;display:block;margin-bottom:2px;" />
+              <h3 style="margin:0;font-size:21px;font-weight:700;color:#082e1e;letter-spacing:-0.01em;">
                 ¡Acceso Autorizado!
               </h3>
               <p style="margin:0;font-size:13.5px;line-height:1.6;color:#475569;max-width:300px;">
